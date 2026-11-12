@@ -12,7 +12,7 @@
 * ポップアップウィンドウでのグラフ表示
 
 ### インストール
-* KanColleViewer 4.7.0 以降が必要です。
+* KanColleViewer 5.0.0 以降が必要です。
 * 圧縮ファイルを展開し、PluginsフォルダとDLLファイルをKanColleViewer にコピーしてください。
 
 ### 削除方法
@@ -30,7 +30,7 @@
 
 
 ### 使用ライブラリ
-以下のライブラリを使用して開発を行っています。
+以下のライブラリおよびプロジェクトを参照しています。
 
 #### [KanColleViewer](https://github.com/Grabacr07/KanColleViewer)
 > The MIT License (MIT)
@@ -39,8 +39,12 @@
 * **ライセンス :** The MIT License (MIT)
 * **ライセンス全文 :** [licenses/KanColleViewer.txt](licenses/KanColleViewer.txt)
 
-#### [CommunityToolkit.Mvvm](https://github.com/Grabacr07/MetroRadiance)
+#### [CommunityToolkit.Mvvm](https://www.nuget.org/packages/CommunityToolkit.Mvvm/8.4.2)
 * **用途 :** ViewModel の変更通知 (`ObservableObject`)
+* **ライセンス :** The MIT License (MIT)
+* **ライセンス全文 :** [https://licenses.nuget.org/MIT](https://licenses.nuget.org/MIT)
+
+#### [Microsoft.Xaml.Behaviors.Wpf](https://www.nuget.org/packages/Microsoft.Xaml.Behaviors.Wpf/1.1.142)
 * **ライセンス :** The MIT License (MIT)
 * **ライセンス全文 :** [https://licenses.nuget.org/MIT](https://licenses.nuget.org/MIT)
 
@@ -49,10 +53,10 @@
 * **ライセンス :** The MIT License (MIT)
 * **ライセンス全文 :** [https://licenses.nuget.org/MIT](https://licenses.nuget.org/MIT)
 
-### [System.Reactive](https://www.nuget.org/packages/System.Reactive/6.1.0)
+#### [System.Reactive](https://www.nuget.org/packages/System.Reactive/6.1.0)
 * **用途 :** 非同期処理
 * **ライセンス :** The MIT License (MIT)
-* **ライセンス全文 :** [licenses/System.Reactive.txt](licenses/System.Reactive.txt)
+* **ライセンス全文 :** [licenses/SystemReactive.txt](licenses/SystemReactive.txt)
 
 #### [Silverlight/WPF Data Visualization](http://dlaa.me/blog/post/9999344)
 * **用途 :** `System.Windows.Controls.DataVisualization.Toolkit.dll` によるグラフ表示
