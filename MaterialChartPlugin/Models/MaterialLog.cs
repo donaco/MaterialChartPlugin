@@ -36,6 +36,13 @@ namespace MaterialChartPlugin.Models
         private static readonly DataContractSerializer serializer =
             new DataContractSerializer(typeof(List<TimeMaterialsPair>));
 
+        private static XmlDictionaryReaderQuotas CreateReaderQuotas() => new XmlDictionaryReaderQuotas
+        {
+            MaxDepth = 64,
+            MaxStringContentLength = 1024 * 1024 * 3,
+            MaxNameTableCharCount = 1024 * 1024 * 3,
+        };
+
         #region HasLoaded変更通知プロパティ
         public bool HasLoaded
         {
@@ -59,101 +66,104 @@ namespace MaterialChartPlugin.Models
 
         public async Task LoadAsync()
         {
-            await LoadAsync(SaveFilePath, null);
+            await LoadAsync(SaveFilePath, isImport: false);
         }
 
-        private async Task LoadAsync(string filePath, Func<Task> onSuccess)
+        private async Task LoadAsync(string filePath, bool isImport)
         {
-            var canSaveAfterLoad = true;
-
-            lock (_historyLock)
+            await _writeSemaphore.WaitAsync();
+            try
             {
-                if (_isDisposed) return;
-                this.HasLoaded = false;
-            }
+                bool wasLoaded;
+                lock (_historyLock)
+                {
+                    if (_isDisposed) return;
+                    wasLoaded = this.HasLoaded;
+                    this.HasLoaded = false;
+                }
 
-            if (File.Exists(filePath))
-            {
+                List<TimeMaterialsPair> list;
                 try
                 {
-                    var list = await Task.Run(() =>
+                    list = await Task.Run(() =>
                     {
-                        using (var stream = File.OpenRead(filePath))
-                        using (var reader = XmlDictionaryReader.CreateBinaryReader(stream, XmlDictionaryReaderQuotas.Max))
-                        {
-                            return (List<TimeMaterialsPair>)serializer.ReadObject(reader);
-                        }
+                        using var stream = File.OpenRead(filePath);
+                        using var reader = XmlDictionaryReader.CreateBinaryReader(stream, CreateReaderQuotas());
+                        return (List<TimeMaterialsPair>)serializer.ReadObject(reader)
+                            ?? throw new SerializationException("資材履歴が空です。");
                     });
-
-                    SetHistory(list);
-                    if (onSuccess is not null)
-                        await onSuccess();
+                    if (isImport)
+                    {
+                        var materials = KanColleClient.Current.Homeport.Materials;
+                        list.Add(new TimeMaterialsPair(DateTime.Now, materials.Fuel, materials.Ammunition, materials.Steel,
+                            materials.Bauxite, materials.InstantRepairMaterials, materials.DevelopmentMaterials,
+                            materials.InstantBuildMaterials, materials.ImprovementMaterials));
+                    }
                 }
-                catch (SerializationException ex)
+                catch (FileNotFoundException) when (!isImport)
                 {
-                    var backedUp = TryBackupUnreadableFile(filePath, out var backupFilePath);
-                    canSaveAfterLoad = backedUp;
-                    var backupMessage = backedUp
-                        ? $"元データを退避しました: {backupFilePath}"
-                        : "元データを退避できなかったため、データの自動保存を停止しました。";
-                    plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                        "MaterialChartPlugin.LoadFailed", "読み込み失敗",
-                        $"資材データが旧形式または破損しているため読み込めませんでした。{backupMessage}"));
-                    System.Diagnostics.Debug.WriteLine($"MaterialLog: Old format or invalid data - {ex}");
-                    SetHistory(Array.Empty<TimeMaterialsPair>());
+                    list = new List<TimeMaterialsPair>();
+                }
+                catch (DirectoryNotFoundException) when (!isImport)
+                {
+                    list = new List<TimeMaterialsPair>();
                 }
                 catch (Exception ex)
                 {
-                    var backedUp = TryBackupUnreadableFile(filePath, out var backupFilePath);
-                    canSaveAfterLoad = backedUp;
-                    var backupMessage = backedUp
-                        ? $"元データを退避しました: {backupFilePath}"
-                        : "元データを退避できなかったため、データの自動保存を停止しました。";
+                    lock (_historyLock)
+                    {
+                        if (!_isDisposed)
+                        {
+                            if (History is null) SetHistory(Array.Empty<TimeMaterialsPair>());
+                            this.HasLoaded = isImport && wasLoaded;
+                        }
+                    }
+                    var message = isImport
+                        ? "資材データを読み込めませんでした。現在の履歴は変更していません。"
+                        : "資材データを読み込めませんでした。元ファイルを保護するため、自動保存を停止しました。";
                     plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
                         "MaterialChartPlugin.LoadFailed", "読み込み失敗",
-                        $"資材データの読み込みに失敗しました。{backupMessage}"));
+                        $"{message} 原因: {ex.GetType().Name}: {ex.Message}"));
                     System.Diagnostics.Debug.WriteLine($"MaterialLog: Load exception - {ex}");
-                    if (History is null)
-                        SetHistory(Array.Empty<TimeMaterialsPair>());
+                    return;
                 }
-            }
-            else
-            {
-                if (History is null)
-                    SetHistory(Array.Empty<TimeMaterialsPair>());
-            }
 
-            lock (_historyLock)
-            {
-                if (!_isDisposed)
-                    this.HasLoaded = canSaveAfterLoad;
-            }
-        }
-
-        private static bool TryBackupUnreadableFile(string filePath, out string backupFilePath)
-        {
-            backupFilePath = $"{filePath}.{Guid.NewGuid():N}.bak";
-
-            try
-            {
-                File.Copy(filePath, backupFilePath);
-                return true;
-            }
-            catch (Exception ex)
-            {
-                try
+                lock (_historyLock)
                 {
-                    if (File.Exists(backupFilePath))
-                        File.Delete(backupFilePath);
-                }
-                catch (Exception cleanupException)
-                {
-                    System.Diagnostics.Debug.WriteLine($"MaterialLog: Backup cleanup failed - {cleanupException}");
+                    if (_isDisposed) return;
+                    SetHistory(list);
                 }
 
-                System.Diagnostics.Debug.WriteLine($"MaterialLog: Backup failed for '{filePath}' - {ex}");
-                backupFilePath = null;
-                return false;
+                if (isImport)
+                {
+                    try
+                    {
+                        await SaveCoreAsync(localDirectoryPath, SaveFilePath);
+                    }
+                    catch (Exception ex)
+                    {
+                        plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
+                            "MaterialChartPlugin.SaveFailed", "保存失敗",
+                            $"インポートした資材データを保存できませんでした。自動保存を停止しました: {ex.Message}"));
+                        System.Diagnostics.Debug.WriteLine($"MaterialLog: Import save exception - {ex}");
+                        return;
+                    }
+                }
+
+                lock (_historyLock)
+                {
+                    if (!_isDisposed) this.HasLoaded = true;
+                }
+                if (isImport)
+                {
+                    plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
+                        "MaterialChartPlugin.ImportComplete", "インポート完了",
+                        "資材データのインポートに成功しました。"));
+                }
+            }
+            finally
+            {
+                _writeSemaphore.Release();
             }
         }
 
@@ -161,7 +171,19 @@ namespace MaterialChartPlugin.Models
         {
             try
             {
-                await SaveAsync(localDirectoryPath, SaveFilePath, null);
+                await _writeSemaphore.WaitAsync();
+                try
+                {
+                    lock (_historyLock)
+                    {
+                        if (_isDisposed || !HasLoaded) return;
+                    }
+                    await SaveCoreAsync(localDirectoryPath, SaveFilePath);
+                }
+                finally
+                {
+                    _writeSemaphore.Release();
+                }
             }
             catch (Exception ex)
             {
@@ -177,33 +199,12 @@ namespace MaterialChartPlugin.Models
             await _writeSemaphore.WaitAsync();
             try
             {
-                if (!Directory.Exists(directoryPath))
-                    Directory.CreateDirectory(directoryPath);
-
-                var snapshot = GetHistoryListSnapshot();
-                var temporaryFilePath = filePath + $".{Guid.NewGuid():N}.tmp";
-
-                try
+                lock (_historyLock)
                 {
-                    await Task.Run(() =>
-                    {
-                        using (var stream = new FileStream(temporaryFilePath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
-                        using (var writer = XmlDictionaryWriter.CreateBinaryWriter(stream))
-                        {
-                            serializer.WriteObject(writer, snapshot);
-                        }
-                    });
-
-                    if (File.Exists(filePath))
-                        File.Replace(temporaryFilePath, filePath, null);
-                    else
-                        File.Move(temporaryFilePath, filePath);
+                    if (!HasLoaded && string.Equals(Path.GetFullPath(filePath), Path.GetFullPath(SaveFilePath), StringComparison.OrdinalIgnoreCase))
+                        throw new IOException("資材履歴の読み込みに失敗したため、元ファイルへの保存はできません。");
                 }
-                finally
-                {
-                    if (File.Exists(temporaryFilePath))
-                        File.Delete(temporaryFilePath);
-                }
+                await SaveCoreAsync(directoryPath, filePath);
             }
             finally
             {
@@ -211,6 +212,37 @@ namespace MaterialChartPlugin.Models
             }
 
             onSuccess?.Invoke();
+        }
+
+        private async Task SaveCoreAsync(string directoryPath, string filePath)
+        {
+            if (!Directory.Exists(directoryPath))
+                Directory.CreateDirectory(directoryPath);
+
+            var snapshot = GetHistoryListSnapshot();
+            var temporaryFilePath = filePath + $".{Guid.NewGuid():N}.tmp";
+
+            try
+            {
+                await Task.Run(() =>
+                {
+                    using (var stream = new FileStream(temporaryFilePath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+                    using (var writer = XmlDictionaryWriter.CreateBinaryWriter(stream))
+                    {
+                        serializer.WriteObject(writer, snapshot);
+                    }
+                });
+
+                if (File.Exists(filePath))
+                    File.Replace(temporaryFilePath, filePath, null);
+                else
+                    File.Move(temporaryFilePath, filePath);
+            }
+            finally
+            {
+                if (File.Exists(temporaryFilePath))
+                    File.Delete(temporaryFilePath);
+            }
         }
 
         public async Task ExportAsCsvAsync()
@@ -305,20 +337,7 @@ namespace MaterialChartPlugin.Models
 
         public async Task ImportAsync(string filePath)
         {
-            await LoadAsync(filePath, async () =>
-                {
-                    plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                        "MaterialChartPlugin.ImportComplete", "インポート完了",
-                        "資材データのインポートに成功しました。"));
-
-                    var materials = KanColleClient.Current.Homeport.Materials;
-                    AddHistory(new TimeMaterialsPair(DateTime.Now, materials.Fuel, materials.Ammunition, materials.Steel,
-                        materials.Bauxite, materials.InstantRepairMaterials, materials.DevelopmentMaterials,
-                        materials.InstantBuildMaterials, materials.ImprovementMaterials));
-
-                    await SaveAsync();
-                }
-            );
+            await LoadAsync(filePath, isImport: true);
         }
 
         public async Task ExportAsync(string filePath)
@@ -353,7 +372,7 @@ namespace MaterialChartPlugin.Models
             {
                 plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
                     "MaterialChartPlugin.ExportFailed", "エクスポート失敗",
-                    "資材データのエクスポートに失敗しました。必要なアクセス権限がない可能性があります。"));
+                    $"資材データのエクスポートに失敗しました: {ex.Message}"));
                 System.Diagnostics.Debug.WriteLine(ex);
             }
         }
@@ -441,7 +460,7 @@ namespace MaterialChartPlugin.Models
         {
             lock (_historyLock)
             {
-                if (_isDisposed || History is null) return false;
+                if (_isDisposed || !HasLoaded || History is null) return false;
                 History.Add(data);
                 return true;
             }
