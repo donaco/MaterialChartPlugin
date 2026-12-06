@@ -22,6 +22,30 @@
             <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibilityConverter"/>
             <converters:SolidBrushToTransparentBrushConverter x:Key="BorderBrushToFillBrushConverter"/>
             <converters:BoolToOpacityConverter x:Key="BoolToOpacityConverter"/>
+            <Style x:Key="MaterialChartToolTipStyle" TargetType="{x:Type ToolTip}">
+                <Setter Property="OverridesDefaultStyle" Value="True"/>
+                <Setter Property="HasDropShadow" Value="True"/>
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Foreground" Value="{DynamicResource ActiveForegroundBrushKey}"/>
+                <Setter Property="Background" Value="{DynamicResource BackgroundBrushKey}"/>
+                <Setter Property="BorderBrush" Value="{DynamicResource BorderBrushKey}"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Padding" Value="8,4"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ToolTip}">
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    Padding="{TemplateBinding Padding}"
+                                    SnapsToDevicePixels="True">
+                                <ContentPresenter/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource MaterialChartToolTipStyle}"/>
             <!-- データポイントを表示しないようにするスタイル（↓ の Simple[Line/Area]SeriesStyleで使用） -->
             <Style x:Key="EmptyLineDataPointsStyle" TargetType="{x:Type chartingToolkit:LineDataPoint}">
                 <Setter Property="Template" Value="{x:Null}"/>
@@ -187,8 +211,9 @@
                 <WrapPanel VerticalAlignment="Top" Margin="0" HorizontalAlignment="Left">
 					<!-- 資源アイコン -->
 					<ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
-                                  IsChecked="{Binding ShowFuel, Mode=OneWay}"
-                                  Command="{Binding ToggleFuelCommand}">
+								  IsChecked="{Binding ShowFuel, Mode=OneWay}"
+								  Command="{Binding ToggleFuelCommand}"
+								  ToolTip="燃料">
                         <Grid Margin="5,5,20,5" Height="18"
                               Opacity="{Binding ShowFuel, Converter={StaticResource BoolToOpacityConverter}}">
                             <Grid.ColumnDefinitions>
@@ -203,7 +228,8 @@
 
                     <ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
                                   IsChecked="{Binding ShowAmmunition, Mode=OneWay}"
-                                  Command="{Binding ToggleAmmunitionCommand}">
+                                  Command="{Binding ToggleAmmunitionCommand}"
+                                  ToolTip="弾薬">
                         <Grid Margin="5,5,20,5" Height="18"
                               Opacity="{Binding ShowAmmunition, Converter={StaticResource BoolToOpacityConverter}}">
                             <Grid.ColumnDefinitions>
@@ -218,7 +244,8 @@
 
                     <ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
                                   IsChecked="{Binding ShowSteel, Mode=OneWay}"
-                                  Command="{Binding ToggleSteelCommand}">
+                                  Command="{Binding ToggleSteelCommand}"
+                                  ToolTip="鋼材">
                         <Grid Margin="5,5,20,5" Height="18"
                               Opacity="{Binding ShowSteel, Converter={StaticResource BoolToOpacityConverter}}">
                             <Grid.ColumnDefinitions>
@@ -233,21 +260,23 @@
 
                     <ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
                                   IsChecked="{Binding ShowBauxite, Mode=OneWay}"
-                                  Command="{Binding ToggleBauxiteCommand}">
+                                  Command="{Binding ToggleBauxiteCommand}"
+                                  ToolTip="ボーキサイト">
                         <Grid Margin="5,5,20,5" Height="18"
                               Opacity="{Binding ShowBauxite, Converter={StaticResource BoolToOpacityConverter}}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="18"/>
-                                <ColumnDefinition Width="51"/>
+                                <ColumnDefinition Width="60"/>
                             </Grid.ColumnDefinitions>
                             <Path Data="M0.85000002,12.024963 L10.449994,10.225 21.550007,16.524876 20.050005,24.224744 8.986722,25.410996 0.14999351,18.762501 z M0.04998816,19.711001 L8.4249951,26.212509 8.1750003,28.062011 0,21.360691 z M9.2999974,26.42331 L20.075005,25.26201 20.95,28.21287 9.0000036,28.624 z M20.925,24.474809 L21.524998,27.075002 23.774999,20.273994 22.325006,17.412006 z M32.075008,15.037739 L32.950002,17.988741 23.775,18.263 22.504104,16.069314 z M34.32501,7.1873536 L35.775001,10.049481 33.524999,16.850817 32.925003,14.250498 z M22.449998,3.8146973E-07 L33.550008,6.3001808 32.050009,14.000421 21.34295,15.148535 11.975,9.7752678 12.850006,1.8000494 z"
                                   Fill="#FFC7844D" Stretch="Uniform"/>
                             <TextBlock Grid.Column="1" Text="{Binding Bauxite}" HorizontalAlignment="Right" FontSize="14.667" VerticalAlignment="Center"/>
                         </Grid>
                     </ToggleButton>
-					<ToggleButton Style="{StaticResource ResourceToggleButtonStyle}" 
+					<ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
 								  IsChecked="{Binding ShowRepairTool, Mode=OneWay}"
-								  Command="{Binding ToggleRepairToolCommand}">
+								  Command="{Binding ToggleRepairToolCommand}"
+								  ToolTip="高速修復材">
 						<Grid Margin="5,5,20,5" Height="18" Opacity="{Binding ShowRepairTool, Converter={StaticResource BoolToOpacityConverter}}">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="18"/>
@@ -270,13 +299,14 @@
 							<TextBlock TextWrapping="Wrap" Text="{Binding RepairTool}" d:LayoutOverrides="Width, Height" Grid.Column="1" HorizontalAlignment="Right" FontSize="14.667" VerticalAlignment="Center"/>
 						</Grid>
 					</ToggleButton>
-					<ToggleButton Style="{StaticResource ResourceToggleButtonStyle}" 
+					<ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
 								  IsChecked="{Binding ShowInstantBuildTool, Mode=OneWay}"
-								  Command="{Binding ToggleInstantBuildToolCommand}">
+								  Command="{Binding ToggleInstantBuildToolCommand}"
+								  ToolTip="高速建造材">
 						<Grid Margin="5,5,20,5" Height="20" Opacity="{Binding ShowInstantBuildTool, Converter={StaticResource BoolToOpacityConverter}}">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="18"/>
-								<ColumnDefinition Width="33"/>
+								<ColumnDefinition Width="42"/>
 							</Grid.ColumnDefinitions>
 
 							<Grid Grid.Column="0">
@@ -300,8 +330,9 @@
 						</Grid>
 					</ToggleButton>
 					<ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
-							      IsChecked="{Binding ShowStorableLimit, Mode=OneWay}"
-						          Command="{Binding ToggleStorableLimitCommand}">
+									  IsChecked="{Binding ShowStorableLimit, Mode=OneWay}"
+									  Command="{Binding ToggleStorableLimitCommand}"
+									  ToolTip="回復上限">
 						<Grid Margin="5,5,20,5" Height="20" Opacity="{Binding ShowStorableLimit, Converter={StaticResource BoolToOpacityConverter}}">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="18"/>
@@ -318,11 +349,11 @@
 					</ToggleButton>
 					<ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
 								  IsChecked="{Binding ShowSenka, Mode=OneWay}"
-								  Command="{Binding ToggleSenkaCommand}" ToolTip="戦果（記録に基づく推定値）">
+								  Command="{Binding ToggleSenkaCommand}" ToolTip="戦果">
 						<Grid Margin="5,5,20,5" Height="20" Opacity="{Binding ShowSenka, Converter={StaticResource BoolToOpacityConverter}}">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="18"/>
-								<ColumnDefinition Width="15"/>
+								<ColumnDefinition Width="55"/>
 							</Grid.ColumnDefinitions>
 							<Path Data="M 5.2,13.7 L 8.9,13.7 L 10.7,19.2 L 13.6,8.4 L 15,13.7 L 19.2,13.7"
 								  Stroke="#FF36B6C7"

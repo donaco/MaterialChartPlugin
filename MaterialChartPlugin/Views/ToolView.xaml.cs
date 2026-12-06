@@ -29,21 +29,18 @@ namespace MaterialChartPlugin.Views
             _toolTipTitleBlock = new TextBlock
             {
                 FontWeight = FontWeights.Bold,
-                FontSize = 13,
                 Margin = new Thickness(8, 6, 8, 2)
             };
             _toolTipTitleBlock.SetResourceReference(TextBlock.ForegroundProperty, "ActiveForegroundBrushKey");
 
             _toolTipDateBlock = new TextBlock
             {
-                FontSize = 12,
                 Margin = new Thickness(8, 2, 8, 2)
             };
             _toolTipDateBlock.SetResourceReference(TextBlock.ForegroundProperty, "SemiActiveForegroundBrushKey");
 
             _toolTipValueBlock = new TextBlock
             {
-                FontSize = 14,
                 FontWeight = FontWeights.Bold,
                 Margin = new Thickness(8, 2, 8, 6)
             };
@@ -62,6 +59,7 @@ namespace MaterialChartPlugin.Views
 
             _chartToolTip = new ToolTip
             {
+                Style = (Style)FindResource("MaterialChartToolTipStyle"),
                 Content = panel,
                 Placement = System.Windows.Controls.Primitives.PlacementMode.Mouse,
                 BorderThickness = new Thickness(1),
@@ -234,11 +232,11 @@ namespace MaterialChartPlugin.Views
         private void ShowToolTip(HitTestResult hitResult)
         {
             if (hitResult == null || _chartToolTip == null) return;
-
-            _toolTipTitleBlock.Text = hitResult.SeriesTitle;
+			// 戦果は小数点1桁(N1)で表示
+			_toolTipTitleBlock.Text = hitResult.SeriesTitle;
             _toolTipDateBlock.Text = hitResult.DateTime.ToString("yyyy/MM/dd HH:mm");
-            _toolTipValueBlock.Text = hitResult.SeriesTitle == "戦果（推定）"
-                ? Math.Truncate(hitResult.Value).ToString("N0") : ((int)hitResult.Value).ToString("N0");
+            _toolTipValueBlock.Text = hitResult.SeriesTitle == "戦果"
+                ? hitResult.Value.ToString("N1") : ((int)hitResult.Value).ToString("N0");
 
             // ツールチップに設定
             _chartToolTip.PlacementTarget = this;
