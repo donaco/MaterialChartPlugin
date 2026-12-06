@@ -238,7 +238,7 @@
                               Opacity="{Binding ShowBauxite, Converter={StaticResource BoolToOpacityConverter}}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="18"/>
-                                <ColumnDefinition Width="60"/>
+                                <ColumnDefinition Width="51"/>
                             </Grid.ColumnDefinitions>
                             <Path Data="M0.85000002,12.024963 L10.449994,10.225 21.550007,16.524876 20.050005,24.224744 8.986722,25.410996 0.14999351,18.762501 z M0.04998816,19.711001 L8.4249951,26.212509 8.1750003,28.062011 0,21.360691 z M9.2999974,26.42331 L20.075005,25.26201 20.95,28.21287 9.0000036,28.624 z M20.925,24.474809 L21.524998,27.075002 23.774999,20.273994 22.325006,17.412006 z M32.075008,15.037739 L32.950002,17.988741 23.775,18.263 22.504104,16.069314 z M34.32501,7.1873536 L35.775001,10.049481 33.524999,16.850817 32.925003,14.250498 z M22.449998,3.8146973E-07 L33.550008,6.3001808 32.050009,14.000421 21.34295,15.148535 11.975,9.7752678 12.850006,1.8000494 z"
                                   Fill="#FFC7844D" Stretch="Uniform"/>
@@ -251,7 +251,7 @@
 						<Grid Margin="5,5,20,5" Height="18" Opacity="{Binding ShowRepairTool, Converter={StaticResource BoolToOpacityConverter}}">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="18"/>
-								<ColumnDefinition Width="40"/>
+								<ColumnDefinition Width="42"/>
 							</Grid.ColumnDefinitions>
 							<Path Grid.Column="0"
 								  Stretch="Uniform"
@@ -276,7 +276,7 @@
 						<Grid Margin="5,5,20,5" Height="20" Opacity="{Binding ShowInstantBuildTool, Converter={StaticResource BoolToOpacityConverter}}">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="18"/>
-								<ColumnDefinition Width="40"/>
+								<ColumnDefinition Width="33"/>
 							</Grid.ColumnDefinitions>
 
 							<Grid Grid.Column="0">
@@ -322,7 +322,7 @@
 						<Grid Margin="5,5,20,5" Height="20" Opacity="{Binding ShowSenka, Converter={StaticResource BoolToOpacityConverter}}">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="18"/>
-								<ColumnDefinition Width="50"/>
+								<ColumnDefinition Width="15"/>
 							</Grid.ColumnDefinitions>
 							<Path Data="M 5.2,13.7 L 8.9,13.7 L 10.7,19.2 L 13.6,8.4 L 15,13.7 L 19.2,13.7"
 								  Stroke="#FF36B6C7"
