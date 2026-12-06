@@ -24,6 +24,9 @@ namespace MaterialChartPlugin
     {
         private ToolViewModel viewModel;
 
+        [Import]
+        public ISenkaProvider SenkaProvider { get; set; }
+
         public event EventHandler<NotifyEventArgs> NotifyRequested;
 
         public string Name => "Material";
@@ -66,11 +69,11 @@ namespace MaterialChartPlugin
                     "MaterialChart", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
                 throw;
             }
-            viewModel = new ToolViewModel(this);
         }
 
         public void Initialize()
         {
+            viewModel = new ToolViewModel(this, SenkaProvider);
             viewModel.InitializeAsync().ContinueWith(t =>
             {
                 if (t.IsFaulted)

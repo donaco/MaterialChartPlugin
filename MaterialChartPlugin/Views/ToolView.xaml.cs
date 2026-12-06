@@ -238,7 +238,7 @@ namespace MaterialChartPlugin.Views
             _toolTipTitleBlock.Text = hitResult.SeriesTitle;
             _toolTipDateBlock.Text = hitResult.DateTime.ToString("yyyy/MM/dd HH:mm");
             _toolTipValueBlock.Text = hitResult.SeriesTitle == "戦果（推定）"
-                ? hitResult.Value.ToString("N2") : ((int)hitResult.Value).ToString("N0");
+                ? Math.Truncate(hitResult.Value).ToString("N0") : ((int)hitResult.Value).ToString("N0");
 
             // ツールチップに設定
             _chartToolTip.PlacementTarget = this;

@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Grabacr07.KanColleViewer.Composition;
 using MaterialChartPlugin.Models;
 using MaterialChartPlugin.Models.Settings;
 using MaterialChartPlugin.Models.Utilities;
@@ -82,7 +83,7 @@ namespace MaterialChartPlugin.ViewModels
     public class ToolViewModel : ObservableObject, IDisposable
     {
         private MaterialChartPlugin plugin;
-        private readonly SenkaLog senkaLog;
+        private readonly ISenkaProvider senkaProvider;
 
         public MaterialManager materialManager { get; }
 
@@ -110,6 +111,8 @@ namespace MaterialChartPlugin.ViewModels
 				this.OnPropertyChanged();
 			}
 		} = "—";
+
+		public long? SenkaValue => senkaProvider.CurrentSenka;
 
 		public ObservableCollection<ChartPoint> SenkaSeries
 		{
@@ -365,16 +368,16 @@ namespace MaterialChartPlugin.ViewModels
         public Visibility StorableLimitSeriesVisibility => ShowStorableLimit ? Visibility.Visible : Visibility.Collapsed;
         public Visibility SenkaSeriesVisibility => ShowSenka ? Visibility.Visible : Visibility.Collapsed;
 
-        public ToolViewModel(MaterialChartPlugin plugin)
+        public ToolViewModel(MaterialChartPlugin plugin, ISenkaProvider senkaProvider)
         {
             try
             {
                 System.Diagnostics.Debug.WriteLine("ToolViewModel: Constructor started");
-                
+
                 this.plugin = plugin;
+                this.senkaProvider = senkaProvider ?? throw new ArgumentNullException(nameof(senkaProvider));
 
                 this.materialManager = new MaterialManager(plugin);
-                this.senkaLog = new SenkaLog(plugin);
 
                 this.DisplayedPeriods = new List<DisplayViewModel<DisplayedPeriod>>()
                 {
@@ -439,13 +442,9 @@ namespace MaterialChartPlugin.ViewModels
                     .Subscribe(e => InvokeOnUiThread(() => HandleManagerPropertyChanged(e)));
                 disposables.Add(_managerChangedSubscription);
                 disposables.Add(materialManager);
-                disposables.Add(senkaLog);
-                senkaLog.Changed += OnSenkaChanged;
-                disposables.Add(Disposable.Create(() => senkaLog.Changed -= OnSenkaChanged));
-                disposables.Add(Observable.Interval(TimeSpan.FromSeconds(1))
-                    .Select(_ => SenkaLog.OperationMonth(SenkaLog.ToJapanTime(DateTimeOffset.UtcNow), 22))
-                    .DistinctUntilChanged()
-                    .Subscribe(_ => OnSenkaChanged()));
+                senkaProvider.SenkaChanged += OnSenkaChanged;
+                disposables.Add(Disposable.Create(() => senkaProvider.SenkaChanged -= OnSenkaChanged));
+                disposables.Add(Observable.Interval(TimeSpan.FromMinutes(1)).Subscribe(_ => OnSenkaChanged(this, EventArgs.Empty)));
                 InvokeOnUiThread(() =>
                 {
                     if (materialManager.IsAvailable) RefleshData();
@@ -532,7 +531,7 @@ namespace MaterialChartPlugin.ViewModels
             });
         }
 
-        private void OnSenkaChanged()
+        private void OnSenkaChanged(object sender, EventArgs e)
         {
             var dispatcher = Application.Current?.Dispatcher;
             if (dispatcher == null || dispatcher.CheckAccess()) RefreshSenka();
@@ -543,10 +542,10 @@ namespace MaterialChartPlugin.ViewModels
         {
             var now = DateTimeOffset.Now;
             var period = ChartSettings.DisplayedPeriod.Value.ToTimeSpan();
-            var available = senkaLog.IsAvailable;
-            var points = available ? SenkaCalculator.CreateSeries(senkaLog.GetEvents(), now, period) : Array.Empty<ChartPoint>();
+            var points = senkaProvider.GetSenkaSeries(now, period)
+                .Select(point => new ChartPoint(point.Time, Math.Truncate(point.Value)));
             SenkaSeries = new ObservableCollection<ChartPoint>(points);
-            Senka = available ? (points.Count == 0 ? 0 : points[points.Count - 1].Y).ToString("N2") : "—";
+            Senka = SenkaValue?.ToString("N0") ?? "—";
             XMin = now.LocalDateTime - period;
             XMax = now.LocalDateTime;
             SetRepairToolYAxis(mostRepairTool);
