@@ -82,6 +82,7 @@ namespace MaterialChartPlugin.ViewModels
     public class ToolViewModel : ObservableObject, IDisposable
     {
         private MaterialChartPlugin plugin;
+        private readonly SenkaLog senkaLog;
 
         public MaterialManager materialManager { get; }
 
@@ -95,9 +96,31 @@ namespace MaterialChartPlugin.ViewModels
 
         public int RepairTool => materialManager.RepairTool;
 
-        public int InstantBuildTool => materialManager.InstantBuildTool;
+		public int InstantBuildTool => materialManager.InstantBuildTool;
 
 		public int StorableLimit => materialManager.StorableMaterialLimit;
+
+		public string Senka
+		{
+			get { return field; }
+			private set
+			{
+				if (field == value) return;
+				field = value;
+				this.OnPropertyChanged();
+			}
+		} = "—";
+
+		public ObservableCollection<ChartPoint> SenkaSeries
+		{
+			get { return field; }
+			private set
+			{
+				if (field == value) return;
+				field = value;
+				this.OnPropertyChanged();
+			}
+		} = new ObservableCollection<ChartPoint>();
 
 		#region IsPopupMode変更通知プロパティ
         public bool IsPopupMode
@@ -322,6 +345,7 @@ namespace MaterialChartPlugin.ViewModels
         public ICommand ToggleRepairToolCommand { get; private set; }
         public ICommand ToggleInstantBuildToolCommand { get; private set; }
         public ICommand ToggleStorableLimitCommand { get; private set; }
+        public ICommand ToggleSenkaCommand { get; private set; }
 
         public bool ShowFuel => ChartSettings.ShowFuel.Value;
         public bool ShowAmmunition => ChartSettings.ShowAmmunition.Value;
@@ -330,6 +354,7 @@ namespace MaterialChartPlugin.ViewModels
         public bool ShowRepairTool => ChartSettings.ShowRepairTool.Value;
         public bool ShowInstantBuildTool => ChartSettings.ShowInstantBuildTool.Value;
         public bool ShowStorableLimit => ChartSettings.ShowStorableLimit.Value;
+        public bool ShowSenka => ChartSettings.ShowSenka.Value;
 
         public Visibility FuelSeriesVisibility => ShowFuel ? Visibility.Visible : Visibility.Collapsed;
         public Visibility AmmunitionSeriesVisibility => ShowAmmunition ? Visibility.Visible : Visibility.Collapsed;
@@ -338,6 +363,7 @@ namespace MaterialChartPlugin.ViewModels
         public Visibility RepairToolSeriesVisibility => ShowRepairTool ? Visibility.Visible : Visibility.Collapsed;
         public Visibility InstantBuildToolSeriesVisibility => ShowInstantBuildTool ? Visibility.Visible : Visibility.Collapsed;
         public Visibility StorableLimitSeriesVisibility => ShowStorableLimit ? Visibility.Visible : Visibility.Collapsed;
+        public Visibility SenkaSeriesVisibility => ShowSenka ? Visibility.Visible : Visibility.Collapsed;
 
         public ToolViewModel(MaterialChartPlugin plugin)
         {
@@ -348,6 +374,7 @@ namespace MaterialChartPlugin.ViewModels
                 this.plugin = plugin;
 
                 this.materialManager = new MaterialManager(plugin);
+                this.senkaLog = new SenkaLog(plugin);
 
                 this.DisplayedPeriods = new List<DisplayViewModel<DisplayedPeriod>>()
                 {
@@ -370,6 +397,7 @@ namespace MaterialChartPlugin.ViewModels
                 ToggleRepairToolCommand = new ViewModelCommand(() => ToggleSeriesVisibility(ChartSettings.ShowRepairTool, nameof(ShowRepairTool), nameof(RepairToolSeriesVisibility)));
                 ToggleInstantBuildToolCommand = new ViewModelCommand(() => ToggleSeriesVisibility(ChartSettings.ShowInstantBuildTool, nameof(ShowInstantBuildTool), nameof(InstantBuildToolSeriesVisibility)));
                 ToggleStorableLimitCommand = new ViewModelCommand(() => ToggleSeriesVisibility(ChartSettings.ShowStorableLimit, nameof(ShowStorableLimit), nameof(StorableLimitSeriesVisibility)));
+                ToggleSenkaCommand = new ViewModelCommand(() => ToggleSeriesVisibility(ChartSettings.ShowSenka, nameof(ShowSenka), nameof(SenkaSeriesVisibility)));
 
                 System.Diagnostics.Debug.WriteLine("ToolViewModel: Constructor completed");
             }
@@ -411,6 +439,18 @@ namespace MaterialChartPlugin.ViewModels
                     .Subscribe(e => InvokeOnUiThread(() => HandleManagerPropertyChanged(e)));
                 disposables.Add(_managerChangedSubscription);
                 disposables.Add(materialManager);
+                disposables.Add(senkaLog);
+                senkaLog.Changed += OnSenkaChanged;
+                disposables.Add(Disposable.Create(() => senkaLog.Changed -= OnSenkaChanged));
+                disposables.Add(Observable.Interval(TimeSpan.FromSeconds(1))
+                    .Select(_ => SenkaLog.OperationMonth(SenkaLog.ToJapanTime(DateTimeOffset.UtcNow), 22))
+                    .DistinctUntilChanged()
+                    .Subscribe(_ => OnSenkaChanged()));
+                InvokeOnUiThread(() =>
+                {
+                    if (materialManager.IsAvailable) RefleshData();
+                    RefreshSenka();
+                });
 
                 // データ更新設定
                 disposables.Add(Observable.FromEvent<NotifyCollectionChangedEventHandler, NotifyCollectionChangedEventArgs>
@@ -447,6 +487,7 @@ namespace MaterialChartPlugin.ViewModels
                 _displayedPeriodSubscription = ChartSettings.DisplayedPeriod.Subscribe(_ => InvokeOnUiThread(() =>
                 {
                     RefleshData();
+                    RefreshSenka();
                     this.OnPropertyChanged(nameof(DisplayedPeriod));
                 }));
             }
@@ -489,6 +530,26 @@ namespace MaterialChartPlugin.ViewModels
                 SetRepairToolYAxis(Math.Max(this.mostRepairTool, Math.Max(newData.RepairTool, newData.InstantBuildTool)));
                 AddChartData(newData);
             });
+        }
+
+        private void OnSenkaChanged()
+        {
+            var dispatcher = Application.Current?.Dispatcher;
+            if (dispatcher == null || dispatcher.CheckAccess()) RefreshSenka();
+            else dispatcher.BeginInvoke(new Action(RefreshSenka));
+        }
+
+        private void RefreshSenka()
+        {
+            var now = DateTimeOffset.Now;
+            var period = ChartSettings.DisplayedPeriod.Value.ToTimeSpan();
+            var available = senkaLog.IsAvailable;
+            var points = available ? SenkaCalculator.CreateSeries(senkaLog.GetEvents(), now, period) : Array.Empty<ChartPoint>();
+            SenkaSeries = new ObservableCollection<ChartPoint>(points);
+            Senka = available ? (points.Count == 0 ? 0 : points[points.Count - 1].Y).ToString("N2") : "—";
+            XMin = now.LocalDateTime - period;
+            XMax = now.LocalDateTime;
+            SetRepairToolYAxis(mostRepairTool);
         }
 
         /// <summary>
@@ -596,8 +657,10 @@ namespace MaterialChartPlugin.ViewModels
         private void SetRepairToolYAxis(int mostRepairTool)
         {
             this.mostRepairTool = Math.Max(mostRepairTool, 10);
-            var interval = ChartUtilities.GetInterval(0, this.mostRepairTool);
-            YMax2 = ChartUtilities.GetYAxisMax(this.mostRepairTool, interval);
+            var senkaMax = SenkaSeries.Count == 0 ? 0 : SenkaSeries.Max(p => p.Y);
+            var maximum = Math.Max(this.mostRepairTool, (int)Math.Min(Math.Ceiling(senkaMax), 1000000000));
+            var interval = ChartUtilities.GetInterval(0, maximum);
+            YMax2 = ChartUtilities.GetYAxisMax(maximum, interval);
         }
 
         public async Task ImportMaterialData()

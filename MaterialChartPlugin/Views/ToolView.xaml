@@ -300,10 +300,9 @@
 						</Grid>
 					</ToggleButton>
 					<ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
-              IsChecked="{Binding ShowStorableLimit, Mode=OneWay}"
-              Command="{Binding ToggleStorableLimitCommand}">
-						<Grid Margin="5,5,20,5" Height="20"
-          Opacity="{Binding ShowStorableLimit, Converter={StaticResource BoolToOpacityConverter}}">
+							      IsChecked="{Binding ShowStorableLimit, Mode=OneWay}"
+						          Command="{Binding ToggleStorableLimitCommand}">
+						<Grid Margin="5,5,20,5" Height="20" Opacity="{Binding ShowStorableLimit, Converter={StaticResource BoolToOpacityConverter}}">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="18"/>
 								<ColumnDefinition Width="50"/>
@@ -315,6 +314,21 @@
 								  StrokeThickness="1.5"
 								  Stretch="Uniform"/>
 							<TextBlock Grid.Column="1" Text="{Binding StorableLimit}" HorizontalAlignment="Right" FontSize="14.667" VerticalAlignment="Center"/>
+						</Grid>
+					</ToggleButton>
+					<ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
+								  IsChecked="{Binding ShowSenka, Mode=OneWay}"
+								  Command="{Binding ToggleSenkaCommand}" ToolTip="戦果（記録に基づく推定値）">
+						<Grid Margin="5,5,20,5" Height="20" Opacity="{Binding ShowSenka, Converter={StaticResource BoolToOpacityConverter}}">
+							<Grid.ColumnDefinitions>
+								<ColumnDefinition Width="18"/>
+								<ColumnDefinition Width="50"/>
+							</Grid.ColumnDefinitions>
+							<Path Data="M 5.2,13.7 L 8.9,13.7 L 10.7,19.2 L 13.6,8.4 L 15,13.7 L 19.2,13.7"
+								  Stroke="#FF36B6C7"
+								  StrokeThickness="1.5"
+								  Stretch="Uniform"/>
+							<TextBlock Grid.Column="1" Text="{Binding Senka}" HorizontalAlignment="Right" FontSize="14.667" VerticalAlignment="Center"/>
 						</Grid>
 					</ToggleButton>
 				</WrapPanel>
@@ -376,6 +390,8 @@
                                             Visibility="{Binding RepairToolSeriesVisibility}"/>
                 <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding InstantBuildToolSeries}" Title="高速建造材" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FFC7844D"
                                             Visibility="{Binding InstantBuildToolSeriesVisibility}"/>
+                <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding SenkaSeries}" Title="戦果（推定）" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FF36B6C7"
+                                            Visibility="{Binding SenkaSeriesVisibility}"/>
             </chartingToolkit:Chart>
             <Border BorderBrush="{DynamicResource BorderBrushKey}" BorderThickness="0,0,0,1" Margin="0,20,0,10" />
 			<WrapPanel Margin="10,0,10,10">

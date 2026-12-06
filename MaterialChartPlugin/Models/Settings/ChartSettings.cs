@@ -60,6 +60,9 @@ namespace MaterialChartPlugin.Models.Settings
         public static SerializableProperty<bool> ShowStorableLimit { get; }
             = new SerializableProperty<bool>(GetKey(), SettingsProviders.Roaming, true) { AutoSave = true };
 
+        public static SerializableProperty<bool> ShowSenka { get; }
+            = new SerializableProperty<bool>(GetKey(), SettingsProviders.Roaming, true) { AutoSave = true };
+
         private static string GetKey([CallerMemberName] string propertyName = "")
         {
             return $"{nameof(ChartSettings)}.{propertyName}";
