@@ -70,6 +70,21 @@ namespace MaterialChartPlugin.Views
             _chartToolTip.SetResourceReference(Control.BackgroundProperty, "BackgroundBrushKey");
         }
 
+        private void SenkaCorrection_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is not ToolViewModel viewModel)
+            {
+                MessageBox.Show("戦果修正の準備ができていません。", "戦果修正", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            var dialog = new SenkaCorrectionDialog(viewModel)
+            {
+                Owner = Window.GetWindow(this)
+            };
+            dialog.ShowDialog();
+        }
+
         /// <summary>
         /// Chart テンプレート内のプロットエリア Grid を取得する
         /// </summary>

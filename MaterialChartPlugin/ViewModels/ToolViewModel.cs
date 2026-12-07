@@ -114,6 +114,8 @@ namespace MaterialChartPlugin.ViewModels
 
 		public long? SenkaValue => senkaProvider.CurrentSenka;
 
+		public bool SetCurrentSenka(int value) => senkaProvider.SetCurrentSenka(value);
+
 		public ObservableCollection<ChartPoint> SenkaSeries
 		{
 			get { return field; }

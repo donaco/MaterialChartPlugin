@@ -435,7 +435,8 @@
 						Visibility="{Binding IsPopupMode, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
 				<Button Content="インポート" Command="{Binding ImportMaterialDataCommand}" Padding="10" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,5,5,5"/>
 				<Button Content="エクスポート" Command="{Binding ExportMaterialDataCommand}" Padding="10" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,5,5,5"/>
+				<Button Content="戦果修正" Click="SenkaCorrection_Click" Padding="10" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,5,5,5"/>
 			</WrapPanel>
-        </StackPanel>
-    </ScrollViewer>
+		</StackPanel>
+	</ScrollViewer>
 </UserControl>
