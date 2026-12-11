@@ -353,7 +353,7 @@
 						<Grid Margin="5,5,20,5" Height="20" Opacity="{Binding ShowSenka, Converter={StaticResource BoolToOpacityConverter}}">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="18"/>
-								<ColumnDefinition Width="55"/>
+								<ColumnDefinition Width="70"/>
 							</Grid.ColumnDefinitions>
 							<Path Data="M 5.2,13.7 L 8.9,13.7 L 10.7,19.2 L 13.6,8.4 L 15,13.7 L 19.2,13.7"
 								  Stroke="#FF36B6C7"

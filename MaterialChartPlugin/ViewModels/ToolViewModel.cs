@@ -543,16 +543,15 @@ namespace MaterialChartPlugin.ViewModels
         private void RefreshSenka()
         {
             var now = DateTimeOffset.Now;
-            var period = ChartSettings.DisplayedPeriod.Value.ToTimeSpan();
-            var points = senkaProvider.GetSenkaSeries(now, period);
-			// 戦果は小数点2桁(N1)で表示
+			var period = ChartSettings.DisplayedPeriod.Value.ToTimeSpan();
+			var points = senkaProvider.GetSenkaSeries(now, period);
 			SenkaSeries = new ObservableCollection<ChartPoint>(points.Select(point => new ChartPoint(point.Time, point.Value)));
-            var currentSenka = SenkaValue;
-            Senka = currentSenka.HasValue
-                ? (points.Count > 0 ? points[points.Count - 1].Value : currentSenka.Value).ToString("N1")
-                : "—";
-            XMin = now.LocalDateTime - period;
-            XMax = now.LocalDateTime;
+			var currentSenka = SenkaValue;
+			Senka = currentSenka.HasValue
+				? SenkaDisplay.Round(points.Count > 0 ? points[points.Count - 1].Value : currentSenka.Value).ToString("N2")
+				: "—";
+			XMin = now.LocalDateTime - period;
+			XMax = now.LocalDateTime;
             SetRepairToolYAxis(mostRepairTool);
         }
 

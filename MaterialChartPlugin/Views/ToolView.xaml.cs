@@ -7,6 +7,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Controls.DataVisualization.Charting;
 using System.Windows.Controls.DataVisualization.Charting.Primitives;
+using Grabacr07.KanColleViewer.Composition;
 using MaterialChartPlugin.Models;
 using MaterialChartPlugin.ViewModels;
 
@@ -246,15 +247,14 @@ namespace MaterialChartPlugin.Views
         /// </summary>
         private void ShowToolTip(HitTestResult hitResult)
         {
-            if (hitResult == null || _chartToolTip == null) return;
-			// 戦果は小数点1桁(N1)で表示
+			if (hitResult == null || _chartToolTip == null) return;
 			_toolTipTitleBlock.Text = hitResult.SeriesTitle;
-            _toolTipDateBlock.Text = hitResult.DateTime.ToString("yyyy/MM/dd HH:mm");
-            _toolTipValueBlock.Text = hitResult.SeriesTitle == "戦果"
-                ? hitResult.Value.ToString("N1") : ((int)hitResult.Value).ToString("N0");
+			_toolTipDateBlock.Text = hitResult.DateTime.ToString("yyyy/MM/dd HH:mm");
+			_toolTipValueBlock.Text = hitResult.SeriesTitle == "戦果（推定）"
+				? SenkaDisplay.Round(hitResult.Value).ToString("N2") : ((int)hitResult.Value).ToString("N2");
 
-            // ツールチップに設定
-            _chartToolTip.PlacementTarget = this;
+			// ツールチップに設定
+			_chartToolTip.PlacementTarget = this;
 
 			if (!_chartToolTip.IsOpen)
 			{
