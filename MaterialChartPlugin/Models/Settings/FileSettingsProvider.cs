@@ -48,26 +48,44 @@ namespace MaterialChartPlugin.Models.Settings
 
 		public void Save()
 		{
-			if (_settings.Count == 0) return;
-			var dir = Path.GetDirectoryName(_path);
-			if (dir == null) throw new DirectoryNotFoundException();
-			if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
 			lock (_sync)
 			{
-				using (var stream = new FileStream(_path, FileMode.Create, FileAccess.ReadWrite))
+				if (_settings.Count == 0) return;
+				var dir = Path.GetDirectoryName(_path);
+				if (dir == null) throw new DirectoryNotFoundException();
+				if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+
+				var temporaryPath = Path.Combine(dir, Path.GetRandomFileName());
+				var temporaryFileCreated = false;
+				try
 				{
-					XamlServices.Save(stream, _settings);
+					using (var stream = new FileStream(temporaryPath, FileMode.CreateNew, FileAccess.Write, FileShare.None))
+					{
+						temporaryFileCreated = true;
+						XamlServices.Save(stream, _settings);
+						stream.Flush(true);
+					}
+
+					if (File.Exists(_path))
+						File.Replace(temporaryPath, _path, null);
+					else
+						File.Move(temporaryPath, _path);
+				}
+				finally
+				{
+					if (temporaryFileCreated && File.Exists(temporaryPath))
+						File.Delete(temporaryPath);
 				}
 			}
 		}
 
 		public void Load()
 		{
-			if (File.Exists(_path))
+			lock (_sync)
 			{
-				using (var stream = new FileStream(_path, FileMode.Open, FileAccess.Read))
+				if (File.Exists(_path))
 				{
-					lock (_sync)
+					using (var stream = new FileStream(_path, FileMode.Open, FileAccess.Read))
 					{
 						var source = XamlServices.Load(stream) as IDictionary<string, object>;
 						_settings = source == null
@@ -75,12 +93,12 @@ namespace MaterialChartPlugin.Models.Settings
 							: new SortedDictionary<string, object>(source);
 					}
 				}
+				else
+				{
+					_settings = new SortedDictionary<string, object>();
+				}
+				IsLoaded = true;
 			}
-			else
-			{
-				lock (_sync) { _settings = new SortedDictionary<string, object>(); }
-			}
-			IsLoaded = true;
 		}
 
 		event EventHandler ISerializationProvider.Reloaded
