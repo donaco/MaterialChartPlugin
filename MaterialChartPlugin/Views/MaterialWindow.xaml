@@ -11,7 +11,7 @@
 				   d:DataContext="{d:DesignInstance vm:ToolViewModel}"
 				   Title="MaterialChart"
 				   MinWidth ="250" Width="720"
-				   MinHeight="250" Height="680"
+				   MinHeight="250" Height="700"
 				   FontSize="12"
 				   Background="{DynamicResource ThemeBrushKey}"
 				   Foreground="{DynamicResource ActiveForegroundBrushKey}"
@@ -64,7 +64,7 @@
 
         <!-- コンテンツ: ToolView をそのまま埋め込み -->
         <views:ToolView Grid.Row="1"
-						 Margin="4" />
+						 Margin="0" />
     </Grid>
 </metro:MetroWindow>
 
