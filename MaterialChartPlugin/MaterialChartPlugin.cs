@@ -1,4 +1,5 @@
 using Grabacr07.KanColleViewer.Composition;
+using Grabacr07.KanColleViewer.Controls.Globalization;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
@@ -65,7 +66,7 @@ namespace MaterialChartPlugin
             {
                 System.Diagnostics.Debug.WriteLine($"MaterialChartPlugin data migration failed: {ex}");
                 System.Windows.MessageBox.Show(
-                    $"MaterialChart のデータ移行に失敗しました。元のデータは削除していません。\r\n\r\nエラーの詳細: {ex.Message}",
+                    string.Format(ResourceService.Current["MaterialChart_MigrationFailed"], ex.Message),
                     "MaterialChart", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Error);
                 throw;
             }

@@ -9,6 +9,7 @@ using System.Runtime.Serialization;
 using System.Threading;
 using System.Xml;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Grabacr07.KanColleViewer.Controls.Globalization;
 using Grabacr07.KanColleWrapper;
 
 namespace MaterialChartPlugin.Models
@@ -90,7 +91,7 @@ namespace MaterialChartPlugin.Models
                         using var stream = File.OpenRead(filePath);
                         using var reader = XmlDictionaryReader.CreateBinaryReader(stream, CreateReaderQuotas());
                         return (List<TimeMaterialsPair>)serializer.ReadObject(reader)
-                            ?? throw new SerializationException("資材履歴が空です。");
+                            ?? throw new SerializationException(ResourceService.Current["MaterialChart_EmptyHistory"]);
                     });
                     if (isImport)
                     {
@@ -118,12 +119,10 @@ namespace MaterialChartPlugin.Models
                             this.HasLoaded = isImport && wasLoaded;
                         }
                     }
-                    var message = isImport
-                        ? "資材データを読み込めませんでした。現在の履歴は変更していません。"
-                        : "資材データを読み込めませんでした。元ファイルを保護するため、自動保存を停止しました。";
+                    var message = ResourceService.Current[isImport ? "MaterialChart_ImportLoadFailed" : "MaterialChart_LoadFailedDetail"];
                     plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                        "MaterialChartPlugin.LoadFailed", "読み込み失敗",
-                        $"{message} 原因: {ex.GetType().Name}: {ex.Message}"));
+                        "MaterialChartPlugin.LoadFailed", ResourceService.Current["MaterialChart_LoadFailed"],
+                        string.Format(ResourceService.Current["MaterialChart_ErrorCause"], message, ex.GetType().Name, ex.Message)));
                     System.Diagnostics.Debug.WriteLine($"MaterialLog: Load exception - {ex}");
                     return;
                 }
@@ -143,8 +142,8 @@ namespace MaterialChartPlugin.Models
                     catch (Exception ex)
                     {
                         plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                            "MaterialChartPlugin.SaveFailed", "保存失敗",
-                            $"インポートした資材データを保存できませんでした。自動保存を停止しました: {ex.Message}"));
+                            "MaterialChartPlugin.SaveFailed", ResourceService.Current["MaterialChart_SaveFailed"],
+                            string.Format(ResourceService.Current["MaterialChart_ImportSaveFailed"], ex.Message)));
                         System.Diagnostics.Debug.WriteLine($"MaterialLog: Import save exception - {ex}");
                         return;
                     }
@@ -157,8 +156,8 @@ namespace MaterialChartPlugin.Models
                 if (isImport)
                 {
                     plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                        "MaterialChartPlugin.ImportComplete", "インポート完了",
-                        "資材データのインポートに成功しました。"));
+                        "MaterialChartPlugin.ImportComplete", ResourceService.Current["MaterialChart_ImportComplete"],
+                        ResourceService.Current["MaterialChart_ImportSuccess"]));
                 }
             }
             finally
@@ -188,8 +187,8 @@ namespace MaterialChartPlugin.Models
             catch (Exception ex)
             {
                 plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                    "MaterialChartPlugin.SaveFailed", "保存失敗",
-                    $"資材データの保存に失敗しました: {ex.GetType().Name}: {ex.Message}"));
+                    "MaterialChartPlugin.SaveFailed", ResourceService.Current["MaterialChart_SaveFailed"],
+                    string.Format(ResourceService.Current["MaterialChart_SaveFailedDetail"], ex.GetType().Name, ex.Message)));
                 System.Diagnostics.Debug.WriteLine(ex);
             }
         }
@@ -202,7 +201,7 @@ namespace MaterialChartPlugin.Models
                 lock (_historyLock)
                 {
                     if (!HasLoaded && string.Equals(Path.GetFullPath(filePath), Path.GetFullPath(SaveFilePath), StringComparison.OrdinalIgnoreCase))
-                        throw new IOException("資材履歴の読み込みに失敗したため、元ファイルへの保存はできません。");
+                        throw new IOException(ResourceService.Current["MaterialChart_OriginalProtected"]);
                 }
                 await SaveCoreAsync(directoryPath, filePath);
             }
@@ -268,8 +267,8 @@ namespace MaterialChartPlugin.Models
                 }
 
                 plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                    "MaterialChartPlugin.CsvExportCompleted", "エクスポート完了",
-                    $"資材データがエクスポートされました: {csvFilePath}")
+                    "MaterialChartPlugin.CsvExportCompleted", ResourceService.Current["MaterialChart_ExportComplete"],
+                    string.Format(ResourceService.Current["MaterialChart_ExportSuccess"], csvFilePath))
                 {
                     Activated = () =>
                     {
@@ -280,8 +279,8 @@ namespace MaterialChartPlugin.Models
             catch (IOException ex)
             {
                 plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                    "MaterialChartPlugin.ExportFailed", "エクスポート失敗",
-                    "資材データのエクスポートに失敗しました。必要なアクセス権限がない可能性があります。"));
+                    "MaterialChartPlugin.ExportFailed", ResourceService.Current["MaterialChart_ExportFailed"],
+                    ResourceService.Current["MaterialChart_ExportPermissionFailed"]));
                 System.Diagnostics.Debug.WriteLine(ex);
             }
         }
@@ -310,8 +309,8 @@ namespace MaterialChartPlugin.Models
                 }
 
                 plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                    "MaterialChartPlugin.CsvExportCompleted", "エクスポート完了",
-                    $"資材データがエクスポートされました: {filePath}")
+                    "MaterialChartPlugin.CsvExportCompleted", ResourceService.Current["MaterialChart_ExportComplete"],
+                    string.Format(ResourceService.Current["MaterialChart_ExportSuccess"], filePath))
                 {
                     Activated = () =>
                     {
@@ -322,15 +321,15 @@ namespace MaterialChartPlugin.Models
             catch (ArgumentException ex)
             {
                 plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                    "MaterialChartPlugin.ExportFailed", "エクスポート失敗",
-                    $"無効なファイルパスが指定されました: {ex.Message}"));
+                    "MaterialChartPlugin.ExportFailed", ResourceService.Current["MaterialChart_ExportFailed"],
+                    string.Format(ResourceService.Current["MaterialChart_InvalidPathDetail"], ex.Message)));
                 System.Diagnostics.Debug.WriteLine(ex);
             }
             catch (IOException ex)
             {
                 plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                    "MaterialChartPlugin.ExportFailed", "エクスポート失敗",
-                    "資材データのエクスポートに失敗しました。必要なアクセス権限がない可能性があります。"));
+                    "MaterialChartPlugin.ExportFailed", ResourceService.Current["MaterialChart_ExportFailed"],
+                    ResourceService.Current["MaterialChart_ExportPermissionFailed"]));
                 System.Diagnostics.Debug.WriteLine(ex);
             }
         }
@@ -351,8 +350,8 @@ namespace MaterialChartPlugin.Models
                     Path.GetDirectoryName(filePath) ?? "",
                     filePath,
                     () => plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                        "MaterialChartPlugin.ExportComplete", "エクスポート完了",
-                        $"資材データがエクスポートされました: {filePath}")
+                        "MaterialChartPlugin.ExportComplete", ResourceService.Current["MaterialChart_ExportComplete"],
+                        string.Format(ResourceService.Current["MaterialChart_ExportSuccess"], filePath))
                     {
                         Activated = () =>
                         {
@@ -364,15 +363,15 @@ namespace MaterialChartPlugin.Models
             catch (ArgumentException ex)
             {
                 plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                    "MaterialChartPlugin.ExportFailed", "エクスポート失敗",
-                    $"無効なファイルパスが指定されました: {ex.Message}"));
+                    "MaterialChartPlugin.ExportFailed", ResourceService.Current["MaterialChart_ExportFailed"],
+                    string.Format(ResourceService.Current["MaterialChart_InvalidPathDetail"], ex.Message)));
                 System.Diagnostics.Debug.WriteLine(ex);
             }
             catch (IOException ex)
             {
                 plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                    "MaterialChartPlugin.ExportFailed", "エクスポート失敗",
-                    $"資材データのエクスポートに失敗しました: {ex.Message}"));
+                    "MaterialChartPlugin.ExportFailed", ResourceService.Current["MaterialChart_ExportFailed"],
+                    string.Format(ResourceService.Current["MaterialChart_ExportFailedDetail"], ex.Message)));
                 System.Diagnostics.Debug.WriteLine(ex);
             }
         }
@@ -413,7 +412,7 @@ namespace MaterialChartPlugin.Models
         private static string ResolveAndValidatePath(string filePath)
         {
             if (string.IsNullOrWhiteSpace(filePath))
-                throw new ArgumentException("ファイルパスが空です。", nameof(filePath));
+                throw new ArgumentException(ResourceService.Current["MaterialChart_EmptyPath"], nameof(filePath));
 
             // Path.GetFullPath で ../../../ 等のトラバーサルを解決する
             string fullPath;
@@ -423,7 +422,7 @@ namespace MaterialChartPlugin.Models
             }
             catch (Exception ex)
             {
-                throw new ArgumentException($"ファイルパスが無効です: {filePath}", nameof(filePath), ex);
+                throw new ArgumentException(string.Format(ResourceService.Current["MaterialChart_BadPath"], filePath), nameof(filePath), ex);
             }
 
             // Windows の特殊フォルダ（System32 等）への書き込みを拒否する
@@ -439,7 +438,7 @@ namespace MaterialChartPlugin.Models
                 if (!string.IsNullOrEmpty(blocked) &&
                     fullPath.StartsWith(blocked, StringComparison.OrdinalIgnoreCase))
                 {
-                    throw new ArgumentException($"このフォルダへの書き込みは許可されていません: {fullPath}", nameof(filePath));
+                    throw new ArgumentException(string.Format(ResourceService.Current["MaterialChart_BlockedPath"], fullPath), nameof(filePath));
                 }
             }
 

@@ -7,6 +7,7 @@
              xmlns:converters="clr-namespace:MaterialChartPlugin.Views.Converters"
              xmlns:ViewModels="clr-namespace:MaterialChartPlugin.ViewModels" xmlns:Custom="http://schemes.grabacr.net/winfx/2014/controls"
              xmlns:settings="clr-namespace:MaterialChartPlugin.Models.Settings"
+             xmlns:globalization="clr-namespace:Grabacr07.KanColleViewer.Controls.Globalization;assembly=KanColleViewer.Controls"
              xmlns:chartingToolkit="clr-namespace:System.Windows.Controls.DataVisualization.Charting;assembly=System.Windows.Controls.DataVisualization.Toolkit"
              xmlns:visualizationToolkit="clr-namespace:System.Windows.Controls.DataVisualization;assembly=System.Windows.Controls.DataVisualization.Toolkit"
              xmlns:Primitives="clr-namespace:System.Windows.Controls.DataVisualization.Charting.Primitives;assembly=System.Windows.Controls.DataVisualization.Toolkit" x:Class="MaterialChartPlugin.Views.ToolView"
@@ -213,7 +214,7 @@
 					<ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
 								  IsChecked="{Binding ShowFuel, Mode=OneWay}"
 								  Command="{Binding ToggleFuelCommand}"
-								  ToolTip="燃料">
+								  ToolTip="{Binding [MaterialChart_Fuel], Source={x:Static globalization:ResourceService.Current}}">
                         <Grid Margin="5,5,20,5" Height="18"
                               Opacity="{Binding ShowFuel, Converter={StaticResource BoolToOpacityConverter}}">
                             <Grid.ColumnDefinitions>
@@ -229,7 +230,7 @@
                     <ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
                                   IsChecked="{Binding ShowAmmunition, Mode=OneWay}"
                                   Command="{Binding ToggleAmmunitionCommand}"
-                                  ToolTip="弾薬">
+                                  ToolTip="{Binding [MaterialChart_Ammunition], Source={x:Static globalization:ResourceService.Current}}">
                         <Grid Margin="5,5,20,5" Height="18"
                               Opacity="{Binding ShowAmmunition, Converter={StaticResource BoolToOpacityConverter}}">
                             <Grid.ColumnDefinitions>
@@ -245,7 +246,7 @@
                     <ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
                                   IsChecked="{Binding ShowSteel, Mode=OneWay}"
                                   Command="{Binding ToggleSteelCommand}"
-                                  ToolTip="鋼材">
+                                  ToolTip="{Binding [MaterialChart_Steel], Source={x:Static globalization:ResourceService.Current}}">
                         <Grid Margin="5,5,20,5" Height="18"
                               Opacity="{Binding ShowSteel, Converter={StaticResource BoolToOpacityConverter}}">
                             <Grid.ColumnDefinitions>
@@ -261,7 +262,7 @@
                     <ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
                                   IsChecked="{Binding ShowBauxite, Mode=OneWay}"
                                   Command="{Binding ToggleBauxiteCommand}"
-                                  ToolTip="ボーキサイト">
+                                  ToolTip="{Binding [MaterialChart_Bauxite], Source={x:Static globalization:ResourceService.Current}}">
                         <Grid Margin="5,5,20,5" Height="18"
                               Opacity="{Binding ShowBauxite, Converter={StaticResource BoolToOpacityConverter}}">
                             <Grid.ColumnDefinitions>
@@ -276,7 +277,7 @@
 					<ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
 								  IsChecked="{Binding ShowRepairTool, Mode=OneWay}"
 								  Command="{Binding ToggleRepairToolCommand}"
-								  ToolTip="高速修復材">
+								  ToolTip="{Binding [MaterialChart_Repair], Source={x:Static globalization:ResourceService.Current}}">
 						<Grid Margin="5,5,20,5" Height="18" Opacity="{Binding ShowRepairTool, Converter={StaticResource BoolToOpacityConverter}}">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="18"/>
@@ -302,7 +303,7 @@
 					<ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
 								  IsChecked="{Binding ShowInstantBuildTool, Mode=OneWay}"
 								  Command="{Binding ToggleInstantBuildToolCommand}"
-								  ToolTip="高速建造材">
+								  ToolTip="{Binding [MaterialChart_Build], Source={x:Static globalization:ResourceService.Current}}">
 						<Grid Margin="5,5,20,5" Height="20" Opacity="{Binding ShowInstantBuildTool, Converter={StaticResource BoolToOpacityConverter}}">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="18"/>
@@ -332,7 +333,7 @@
 					<ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
 									  IsChecked="{Binding ShowStorableLimit, Mode=OneWay}"
 									  Command="{Binding ToggleStorableLimitCommand}"
-									  ToolTip="回復上限">
+									  ToolTip="{Binding [MaterialChart_Limit], Source={x:Static globalization:ResourceService.Current}}">
 						<Grid Margin="5,5,20,5" Height="20" Opacity="{Binding ShowStorableLimit, Converter={StaticResource BoolToOpacityConverter}}">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="18"/>
@@ -349,7 +350,7 @@
 					</ToggleButton>
 					<ToggleButton Style="{StaticResource ResourceToggleButtonStyle}"
 								  IsChecked="{Binding ShowSenka, Mode=OneWay}"
-								  Command="{Binding ToggleSenkaCommand}" ToolTip="戦果">
+								  Command="{Binding ToggleSenkaCommand}" ToolTip="{Binding [MaterialChart_Senka], Source={x:Static globalization:ResourceService.Current}}">
 						<Grid Margin="5,5,20,5" Height="20" Opacity="{Binding ShowSenka, Converter={StaticResource BoolToOpacityConverter}}">
 							<Grid.ColumnDefinitions>
 								<ColumnDefinition Width="18"/>
@@ -369,27 +370,21 @@
                     <ColumnDefinition/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <StackPanel Orientation="Horizontal" Margin="0" VerticalAlignment="Center">
-                    <TextBlock Text="グラフの表示期間" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                    <RadioButton Content="1日" GroupName="DisplayedPeriod" Style="{StaticResource PeriodToggleButtonStyle}"
-                                 Width="50"
+                <WrapPanel Margin="0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding [MaterialChart_Period], Source={x:Static globalization:ResourceService.Current}}" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                    <RadioButton Content="{Binding [MaterialChart_OneDay], Source={x:Static globalization:ResourceService.Current}}" GroupName="DisplayedPeriod" Style="{StaticResource PeriodToggleButtonStyle}" MinWidth="50"
                                  IsChecked="{Binding Value, Source={x:Static settings:ChartSettings.DisplayedPeriod}, Converter={converters:EnumToBooleanConverter}, ConverterParameter=OneDay}"/>
-                    <RadioButton Content="1週間" GroupName="DisplayedPeriod" Style="{StaticResource PeriodToggleButtonStyle}"
-                                 Width="50"
+                    <RadioButton Content="{Binding [MaterialChart_OneWeek], Source={x:Static globalization:ResourceService.Current}}" GroupName="DisplayedPeriod" Style="{StaticResource PeriodToggleButtonStyle}" MinWidth="50"
                                  IsChecked="{Binding Value, Source={x:Static settings:ChartSettings.DisplayedPeriod}, Converter={converters:EnumToBooleanConverter}, ConverterParameter=OneWeek}"/>
-                    <RadioButton Content="1ヶ月" GroupName="DisplayedPeriod" Style="{StaticResource PeriodToggleButtonStyle}"
-                                 Width="50"
+                    <RadioButton Content="{Binding [MaterialChart_OneMonth], Source={x:Static globalization:ResourceService.Current}}" GroupName="DisplayedPeriod" Style="{StaticResource PeriodToggleButtonStyle}" MinWidth="50"
                                  IsChecked="{Binding Value, Source={x:Static settings:ChartSettings.DisplayedPeriod}, Converter={converters:EnumToBooleanConverter}, ConverterParameter=OneMonth}"/>
-                    <RadioButton Content="3ヶ月" GroupName="DisplayedPeriod" Style="{StaticResource PeriodToggleButtonStyle}"
-                                 Width="50"
+                    <RadioButton Content="{Binding [MaterialChart_ThreeMonths], Source={x:Static globalization:ResourceService.Current}}" GroupName="DisplayedPeriod" Style="{StaticResource PeriodToggleButtonStyle}" MinWidth="50"
                                  IsChecked="{Binding Value, Source={x:Static settings:ChartSettings.DisplayedPeriod}, Converter={converters:EnumToBooleanConverter}, ConverterParameter=ThreeMonths}"/>
-                    <RadioButton Content="1年" GroupName="DisplayedPeriod" Style="{StaticResource PeriodToggleButtonStyle}"
-                                 Width="50"
+                    <RadioButton Content="{Binding [MaterialChart_OneYear], Source={x:Static globalization:ResourceService.Current}}" GroupName="DisplayedPeriod" Style="{StaticResource PeriodToggleButtonStyle}" MinWidth="50"
                                  IsChecked="{Binding Value, Source={x:Static settings:ChartSettings.DisplayedPeriod}, Converter={converters:EnumToBooleanConverter}, ConverterParameter=OneYear}"/>
-                    <RadioButton Content="3年" GroupName="DisplayedPeriod" Style="{StaticResource PeriodToggleButtonStyle}"
-                                 Width="50"
+                    <RadioButton Content="{Binding [MaterialChart_ThreeYears], Source={x:Static globalization:ResourceService.Current}}" GroupName="DisplayedPeriod" Style="{StaticResource PeriodToggleButtonStyle}" MinWidth="50"
                                  IsChecked="{Binding Value, Source={x:Static settings:ChartSettings.DisplayedPeriod}, Converter={converters:EnumToBooleanConverter}, ConverterParameter=ThreeYears}"/>
-                </StackPanel>
+                </WrapPanel>
             </Grid>
 
             <chartingToolkit:Chart x:Name="MaterialChart" Height="200" Style="{DynamicResource MaterialChartStyle}" Margin="0,20,0,0" 
@@ -399,15 +394,15 @@
                     <chartingToolkit:DateTimeAxis Orientation="X" Minimum="{Binding XMin}" Maximum="{Binding XMax}" MajorTickMarkStyle="{DynamicResource MajorTickStyle}" Location="Bottom" AxisLabelStyle="{StaticResource DateTimeAxisLabelStyle}" GridLineStyle="{DynamicResource GridLineStyle}" ShowGridLines="True" />
                     <chartingToolkit:LinearAxis Orientation="Y" Minimum="0" Maximum="{Binding YMax1}" MajorTickMarkStyle="{DynamicResource MajorTickStyle}" Location="Left" ShowGridLines="True" GridLineStyle="{DynamicResource GridLineStyle}" MinWidth="40"/>
                 </chartingToolkit:Chart.Axes>
-                <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding FuelSeries}" Title="燃料" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FF5DA353"
+                <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding FuelSeries}" Title="{Binding [MaterialChart_Fuel], Source={x:Static globalization:ResourceService.Current}}" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FF5DA353"
                                             Visibility="{Binding FuelSeriesVisibility}"/>
-                <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding AmmunitionSeries}" Title="弾薬"  Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FF9A8F61"
+                <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding AmmunitionSeries}" Title="{Binding [MaterialChart_Ammunition], Source={x:Static globalization:ResourceService.Current}}" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FF9A8F61"
                                             Visibility="{Binding AmmunitionSeriesVisibility}"/>
-                <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding SteelSeries}" Title="鋼材" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FFC9C9C9"
+                <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding SteelSeries}" Title="{Binding [MaterialChart_Steel], Source={x:Static globalization:ResourceService.Current}}" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FFC9C9C9"
                                             Visibility="{Binding SteelSeriesVisibility}"/>
-                <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding BauxiteSeries}" Title="ボーキサイト" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FFC7844D"
+                <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding BauxiteSeries}" Title="{Binding [MaterialChart_Bauxite], Source={x:Static globalization:ResourceService.Current}}" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FFC7844D"
                                             Visibility="{Binding BauxiteSeriesVisibility}"/>
-                <chartingToolkit:LineSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding StorableLimitSeries}" Title="回復上限" Style="{DynamicResource SimpleLineSeriesStyle}" BorderBrush="#FF4E3876"
+                <chartingToolkit:LineSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding StorableLimitSeries}" Title="{Binding [MaterialChart_Limit], Source={x:Static globalization:ResourceService.Current}}" Style="{DynamicResource SimpleLineSeriesStyle}" BorderBrush="#FF4E3876"
                                             Visibility="{Binding StorableLimitSeriesVisibility}"/>
             </chartingToolkit:Chart>
             <chartingToolkit:Chart x:Name="ConsumableChart" Height="200" Style="{DynamicResource MaterialChartStyle}" Margin="0,25,0,0" 
@@ -417,25 +412,25 @@
                     <chartingToolkit:DateTimeAxis Orientation="X" Minimum="{Binding XMin}" Maximum="{Binding XMax}" MajorTickMarkStyle="{DynamicResource MajorTickStyle}" Location="Bottom" AxisLabelStyle="{StaticResource DateTimeAxisLabelStyle}" GridLineStyle="{DynamicResource GridLineStyle}" ShowGridLines="True"/>
                     <chartingToolkit:LinearAxis Orientation="Y" Minimum="0" Maximum="{Binding YMax2}" MajorTickMarkStyle="{DynamicResource MajorTickStyle}" Location="Left" GridLineStyle="{DynamicResource GridLineStyle}" ShowGridLines="True" MinWidth="40"/>
                 </chartingToolkit:Chart.Axes>
-                <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding RepairToolSeries}" Title="高速修復材" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FFA2C08B"
+                <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding RepairToolSeries}" Title="{Binding [MaterialChart_Repair], Source={x:Static globalization:ResourceService.Current}}" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FFA2C08B"
                                             Visibility="{Binding RepairToolSeriesVisibility}"/>
-                <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding InstantBuildToolSeries}" Title="高速建造材" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FFC7844D"
+                <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding InstantBuildToolSeries}" Title="{Binding [MaterialChart_Build], Source={x:Static globalization:ResourceService.Current}}" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FFC7844D"
                                             Visibility="{Binding InstantBuildToolSeriesVisibility}"/>
-                <chartingToolkit:AreaSeries DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding SenkaSeries}" Title="戦果（推定）" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FF36B6C7"
+                <chartingToolkit:AreaSeries x:Name="SenkaChartSeries" DependentValuePath="Y" IndependentValuePath="X" ItemsSource="{Binding SenkaSeries}" Title="{Binding [MaterialChart_SenkaEstimated], Source={x:Static globalization:ResourceService.Current}}" Style="{DynamicResource SimpleAreaSeriesStyle}" BorderBrush="#FF36B6C7"
                                             Visibility="{Binding SenkaSeriesVisibility}"/>
             </chartingToolkit:Chart>
             <Border BorderBrush="{DynamicResource BorderBrushKey}" BorderThickness="0,0,0,1" Margin="0,20,0,10" />
 			<WrapPanel Margin="10,0,10,10">
 				<!-- ポップアップボタン（ポップアップ内では非表示） -->
-				<Button Content="別ウィンドウで表示"
+				<Button Content="{Binding [Counter_OpenWindow], Source={x:Static globalization:ResourceService.Current}}"
 						Command="{Binding OpenPopupWindowCommand}"
 						HorizontalAlignment="Stretch"
 						Padding="10"
 						Margin="0,5,5,5"
 						Visibility="{Binding IsPopupMode, Converter={StaticResource InverseBoolToVisibilityConverter}}" />
-				<Button Content="インポート" Command="{Binding ImportMaterialDataCommand}" Padding="10" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,5,5,5"/>
-				<Button Content="エクスポート" Command="{Binding ExportMaterialDataCommand}" Padding="10" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,5,5,5"/>
-				<Button Content="戦果修正" Click="SenkaCorrection_Click" Padding="10" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,5,5,5"/>
+				<Button Content="{Binding [MaterialChart_Import], Source={x:Static globalization:ResourceService.Current}}" Command="{Binding ImportMaterialDataCommand}" Padding="10" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,5,5,5"/>
+				<Button Content="{Binding [MaterialChart_Export], Source={x:Static globalization:ResourceService.Current}}" Command="{Binding ExportMaterialDataCommand}" Padding="10" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,5,5,5"/>
+				<Button Content="{Binding [MaterialChart_SenkaCorrection], Source={x:Static globalization:ResourceService.Current}}" Click="SenkaCorrection_Click" Padding="10" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,5,5,5"/>
 			</WrapPanel>
 		</StackPanel>
 	</ScrollViewer>

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xaml;
+using Grabacr07.KanColleViewer.Controls.Globalization;
 
 namespace MaterialChartPlugin.Models.Settings
 {
@@ -42,7 +43,7 @@ namespace MaterialChartPlugin.Models.Settings
                     using (var stream = File.OpenRead(path))
                     {
                         var source = XamlServices.Load(stream) as IDictionary<string, object>
-                            ?? throw new InvalidDataException($"設定ファイルの形式が不正です: {path}");
+                            ?? throw new InvalidDataException(string.Format(ResourceService.Current["EventMap_InvalidSettings"], path));
                         foreach (var entry in source)
                             settings[entry.Key] = entry.Value;
                     }

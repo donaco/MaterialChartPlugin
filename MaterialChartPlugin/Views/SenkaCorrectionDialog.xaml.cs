@@ -2,6 +2,8 @@ using System.Globalization;
 using System.Linq;
 using System.Windows;
 using Grabacr07.KanColleViewer.Controls.Metro;
+using Grabacr07.KanColleViewer.Controls.Globalization;
+using System.ComponentModel;
 using MaterialChartPlugin.ViewModels;
 
 namespace MaterialChartPlugin.Views
@@ -15,6 +17,12 @@ namespace MaterialChartPlugin.Views
 			InitializeComponent();
 			this.viewModel = viewModel;
 			Loaded += (_, _) => SenkaInput.Focus();
+			PropertyChangedEventManager.AddHandler(ResourceService.Current, this.OnCultureChanged, "Item[]");
+		}
+
+		private void OnCultureChanged(object sender, PropertyChangedEventArgs e)
+		{
+			if (!string.IsNullOrEmpty(ErrorText.Text)) ErrorText.Text = ResourceService.Current["MaterialChart_SenkaInvalid"];
 		}
 
 		private void Apply_Click(object sender, RoutedEventArgs e)
@@ -23,7 +31,7 @@ namespace MaterialChartPlugin.Views
 			if (text.Length == 0 || text.Length > 4 || text.Any(c => c < '0' || c > '9')
 				|| !int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out var value))
 			{
-				ErrorText.Text = "0～9999 の整数を入力してください。";
+				ErrorText.Text = ResourceService.Current["MaterialChart_SenkaInvalid"];
 				SenkaInput.Focus();
 				return;
 			}

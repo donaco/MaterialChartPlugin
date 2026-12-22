@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Controls.DataVisualization.Charting;
 using System.Windows.Controls.DataVisualization.Charting.Primitives;
 using Grabacr07.KanColleViewer.Composition;
+using Grabacr07.KanColleViewer.Controls.Globalization;
 using MaterialChartPlugin.Models;
 using MaterialChartPlugin.ViewModels;
 
@@ -75,7 +76,7 @@ namespace MaterialChartPlugin.Views
         {
             if (DataContext is not ToolViewModel viewModel)
             {
-                MessageBox.Show("戦果修正の準備ができていません。", "戦果修正", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show(ResourceService.Current["MaterialChart_SenkaNotReady"], ResourceService.Current["MaterialChart_SenkaCorrection"], MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
@@ -216,7 +217,8 @@ namespace MaterialChartPlugin.Views
                         minDistance = distance;
                         nearest = new HitTestResult
                         {
-                            SeriesTitle = series.Title?.ToString() ?? "不明",
+                            SeriesTitle = series.Title?.ToString() ?? ResourceService.Current["MaterialChart_Unknown"],
+                            IsSenka = ReferenceEquals(series, this.SenkaChartSeries),
                             DateTime = chartPoint.X,
                             Value = chartPoint.Y
                         };
@@ -233,6 +235,7 @@ namespace MaterialChartPlugin.Views
         private class HitTestResult
         {
             public string SeriesTitle { get; set; }
+            public bool IsSenka { get; set; }
             public DateTime DateTime { get; set; }
             public double Value { get; set; }
         }
@@ -250,7 +253,7 @@ namespace MaterialChartPlugin.Views
 			if (hitResult == null || _chartToolTip == null) return;
 			_toolTipTitleBlock.Text = hitResult.SeriesTitle;
 			_toolTipDateBlock.Text = hitResult.DateTime.ToString("yyyy/MM/dd HH:mm");
-			_toolTipValueBlock.Text = hitResult.SeriesTitle == "戦果（推定）"
+			_toolTipValueBlock.Text = hitResult.IsSenka
 				? SenkaDisplay.Round(hitResult.Value).ToString("N2") : ((int)hitResult.Value).ToString("N2");
 
 			// ツールチップに設定

@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Grabacr07.KanColleViewer.Composition;
+using Grabacr07.KanColleViewer.Controls.Globalization;
 using MaterialChartPlugin.Models;
 using MaterialChartPlugin.Models.Settings;
 using MaterialChartPlugin.Models.Utilities;
@@ -383,13 +384,14 @@ namespace MaterialChartPlugin.ViewModels
 
                 this.DisplayedPeriods = new List<DisplayViewModel<DisplayedPeriod>>()
                 {
-                    DisplayViewModel.Create(DisplayedPeriod.OneDay, "1日"),
-                    DisplayViewModel.Create(DisplayedPeriod.OneWeek, "1週間"),
-                    DisplayViewModel.Create(DisplayedPeriod.OneMonth, "1ヶ月"),
-                    DisplayViewModel.Create(DisplayedPeriod.ThreeMonths, "3ヶ月"),
-                    DisplayViewModel.Create(DisplayedPeriod.OneYear, "1年"),
-                    DisplayViewModel.Create(DisplayedPeriod.ThreeYears, "3年")
+                    DisplayViewModel.Create(DisplayedPeriod.OneDay, ResourceService.Current["MaterialChart_OneDay"]),
+                    DisplayViewModel.Create(DisplayedPeriod.OneWeek, ResourceService.Current["MaterialChart_OneWeek"]),
+                    DisplayViewModel.Create(DisplayedPeriod.OneMonth, ResourceService.Current["MaterialChart_OneMonth"]),
+                    DisplayViewModel.Create(DisplayedPeriod.ThreeMonths, ResourceService.Current["MaterialChart_ThreeMonths"]),
+                    DisplayViewModel.Create(DisplayedPeriod.OneYear, ResourceService.Current["MaterialChart_OneYear"]),
+                    DisplayViewModel.Create(DisplayedPeriod.ThreeYears, ResourceService.Current["MaterialChart_ThreeYears"])
                 };
+                PropertyChangedEventManager.AddHandler(ResourceService.Current, this.OnCultureChanged, "Item[]");
 
                 OpenPopupWindowCommand = new ViewModelCommand(OpenPopupWindow);
                 ImportMaterialDataCommand = new ViewModelCommand(async () => await ImportMaterialData());
@@ -410,6 +412,24 @@ namespace MaterialChartPlugin.ViewModels
             {
                 System.Diagnostics.Debug.WriteLine($"ToolViewModel constructor failed: {ex}");
                 throw;
+            }
+        }
+
+        private void OnCultureChanged(object sender, PropertyChangedEventArgs e)
+        {
+            foreach (var period in this.DisplayedPeriods)
+            {
+                var key = period.Value switch
+                {
+                    DisplayedPeriod.OneDay => "MaterialChart_OneDay",
+                    DisplayedPeriod.OneWeek => "MaterialChart_OneWeek",
+                    DisplayedPeriod.OneMonth => "MaterialChart_OneMonth",
+                    DisplayedPeriod.ThreeMonths => "MaterialChart_ThreeMonths",
+                    DisplayedPeriod.OneYear => "MaterialChart_OneYear",
+                    DisplayedPeriod.ThreeYears => "MaterialChart_ThreeYears",
+                    _ => throw new ArgumentOutOfRangeException(nameof(period.Value)),
+                };
+                period.Display = ResourceService.Current[key];
             }
         }
 
@@ -670,14 +690,14 @@ namespace MaterialChartPlugin.ViewModels
         {
             var fileDialog = new OpenFileDialog()
             {
-                Filter = "データファイル(*.dat)|*dat|すべてのファイル(*.*)|*.*",
+                Filter = ResourceService.Current["MaterialChart_ImportFilter"],
                 FilterIndex = 1,
-                Title = "インポートデータの選択",
+                Title = ResourceService.Current["MaterialChart_ImportTitle"],
             };
 
             if (fileDialog.ShowDialog() == true)
             {
-                var messageBoxResult = MessageBox.Show("インポートすると、現在のデータは上書きされます。\nよろしいですか？", "上書き確認", MessageBoxButton.OKCancel);
+                var messageBoxResult = MessageBox.Show(ResourceService.Current["MaterialChart_ImportConfirm"], ResourceService.Current["MaterialChart_ConfirmTitle"], MessageBoxButton.OKCancel);
                 if (messageBoxResult == MessageBoxResult.OK)
                 {
                     await materialManager.Log.ImportAsync(fileDialog.FileName);
@@ -689,11 +709,11 @@ namespace MaterialChartPlugin.ViewModels
         {
             var fileDialog = new SaveFileDialog()
             {
-                Filter = "データファイル (*.dat)|*.dat|CSVファイル (*.csv)|*.csv",
+                Filter = ResourceService.Current["MaterialChart_ExportFilter"],
                 FilterIndex = 1,
                 DefaultExt = ".dat",
                 AddExtension = true,
-                Title = "エクスポート先の選択",
+                Title = ResourceService.Current["MaterialChart_ExportTitle"],
                 FileName = $"MaterialChartPlugin-BackUp-{DateTime.Now:yyMMdd-HHmmssff}.dat",
             };
 
