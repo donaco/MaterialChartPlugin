@@ -44,22 +44,23 @@
 * **ライセンス :** The MIT License (MIT)
 * **ライセンス全文 :** [https://licenses.nuget.org/MIT](https://licenses.nuget.org/MIT)
 
-#### [Microsoft.Xaml.Behaviors.Wpf](https://www.nuget.org/packages/Microsoft.Xaml.Behaviors.Wpf/1.1.142)
+#### [Microsoft.Xaml.Behaviors.Wpf](https://www.nuget.org/packages/Microsoft.Xaml.Behaviors.Wpf/1.1.161)
 * **ライセンス :** The MIT License (MIT)
 * **ライセンス全文 :** [https://licenses.nuget.org/MIT](https://licenses.nuget.org/MIT)
 
-#### [System.ComponentModel.Composition](https://www.nuget.org/packages/System.ComponentModel.Composition/9.0.0)
+#### [System.ComponentModel.Composition](https://www.nuget.org/packages/System.ComponentModel.Composition/11.0.1)
 * **用途 :** MEF によるプラグイン公開
 * **ライセンス :** The MIT License (MIT)
 * **ライセンス全文 :** [https://licenses.nuget.org/MIT](https://licenses.nuget.org/MIT)
 
-#### [System.Reactive](https://www.nuget.org/packages/System.Reactive/6.1.0)
+#### [System.Reactive](https://www.nuget.org/packages/System.Reactive/7.0.0)
 * **用途 :** 非同期処理
 * **ライセンス :** The MIT License (MIT)
 * **ライセンス全文 :** [licenses/SystemReactive.txt](licenses/SystemReactive.txt)
 
-#### [Silverlight/WPF Data Visualization](http://dlaa.me/blog/post/9999344)
+#### [Silverlight/WPF Data Visualization](https://dlaa.me/blog/post/9999344)
 * **用途 :** `System.Windows.Controls.DataVisualization.Toolkit.dll` によるグラフ表示
-> Copyright (c) 2010 David Anson
-* **ライセンス :** The MIT License (MIT)
-* **ライセンス全文 :** [licenses/SilverlightWPFDataVisualization.txt](licenses/SilverlightWPFDataVisualization.txt)
+* **著作権表示 :** © Microsoft Corporation. All rights reserved.
+* **ライセンス :** Microsoft Public License (Ms-PL)
+* **ライセンス全文 :** [Microsoft Public License](https://licenses.nuget.org/MS-PL)
+* **配布元の保存版 :** [Internet Archive](https://web.archive.org/web/20160405054718id_/http://dlaa.me/Samples/SilverlightWpfDataVisualization/SilverlightWpfDataVisualization.zip) の `Binaries/WPF4` に含まれる DLL と一致します。
