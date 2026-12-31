@@ -722,11 +722,13 @@ namespace MaterialChartPlugin.ViewModels
                 var isDataFile = fileDialog.FilterIndex == 1;
                 var extension = isDataFile ? ".dat" : ".csv";
                 var fileName = Path.ChangeExtension(fileDialog.FileName, extension);
+                var senkaData = senkaProvider.GetSenkaSeries(
+                    DateTimeOffset.Now, ChartSettings.DisplayedPeriod.Value.ToTimeSpan());
 
                 if (isDataFile)
-                    await materialManager.Log.ExportAsync(fileName);
+                    await materialManager.Log.ExportAsync(fileName, senkaData);
                 else
-                    await materialManager.Log.ExportAsCsvAsync(fileName);
+                    await materialManager.Log.ExportAsCsvAsync(fileName, senkaData);
             }
         }
 
