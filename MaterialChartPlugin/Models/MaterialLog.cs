@@ -18,10 +18,6 @@ namespace MaterialChartPlugin.Models
     {
         static readonly string localDirectoryPath = Settings.SettingsProviders.DataDirectoryPath;
 
-        public static readonly string ExportDirectoryPath = Path.Combine(
-            Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-            "MaterialChartPlugin");
-
         static readonly string saveFileName = "materiallog.dat";
 
         static string SaveFilePath => Path.Combine(localDirectoryPath, saveFileName);
@@ -244,47 +240,6 @@ namespace MaterialChartPlugin.Models
             }
         }
 
-        public async Task ExportAsCsvAsync()
-        {
-            var csvFileName = CreateCsvFileName(DateTime.Now);
-            var csvFilePath = Path.Combine(ExportDirectoryPath, csvFileName);
-
-            try
-            {
-                if (!Directory.Exists(ExportDirectoryPath))
-                {
-                    Directory.CreateDirectory(ExportDirectoryPath);
-                }
-
-                using (var writer = new StreamWriter(csvFilePath, false, Encoding.UTF8))
-                {
-                    await writer.WriteLineAsync("時刻,燃料,弾薬,鋼材,ボーキサイト,高速修復材,開発資材,高速建造材,改修資材");
-
-                    foreach (var pair in GetHistoryListSnapshot())
-                    {
-                        await writer.WriteLineAsync($"{pair.DateTime},{pair.Fuel},{pair.Ammunition},{pair.Steel},{pair.Bauxite},{pair.RepairTool},{pair.DevelopmentTool},{pair.InstantBuildTool},{pair.ImprovementTool}");
-                    }
-                }
-
-                plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                    "MaterialChartPlugin.CsvExportCompleted", ResourceService.Current["MaterialChart_ExportComplete"],
-                    string.Format(ResourceService.Current["MaterialChart_ExportSuccess"], csvFilePath))
-                {
-                    Activated = () =>
-                    {
-                        OpenFolderAndSelectFile(csvFilePath);
-                    }
-                });
-            }
-            catch (IOException ex)
-            {
-                plugin.InvokeNotifyRequested(new Grabacr07.KanColleViewer.Composition.NotifyEventArgs(
-                    "MaterialChartPlugin.ExportFailed", ResourceService.Current["MaterialChart_ExportFailed"],
-                    ResourceService.Current["MaterialChart_ExportPermissionFailed"]));
-                System.Diagnostics.Debug.WriteLine(ex);
-            }
-        }
-
         public async Task ExportAsCsvAsync(string filePath)
         {
             try
@@ -391,16 +346,6 @@ namespace MaterialChartPlugin.Models
                 UseShellExecute = true,
             };
             System.Diagnostics.Process.Start(startInfo);
-        }
-
-        private string CreateCsvFileName(DateTime dateTime)
-        {
-            return $"MaterialChartPlugin-{dateTime.ToString("yyMMdd-HHmmssff")}.csv";
-        }
-
-        private string CreateExportedFileName(DateTime dateTime)
-        {
-            return $"MaterialChartPlugin-BackUp-{dateTime.ToString("yyMMdd-HHmmssff")}.dat";
         }
 
         /// <summary>
