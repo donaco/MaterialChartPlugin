@@ -90,7 +90,7 @@ namespace MaterialChartPlugin.Models.Utilities
             // 5%くらい変化したら大きく変わったとみてよい
             return newData.DateTime - oldData.DateTime >= minimumTimeStep
                 || Math.Abs(newData.Fuel - oldData.Fuel) >= oldData.Fuel * minimumMaterialRatio
-                || Math.Abs(newData.Ammunition - oldData.Ammunition) >= oldData.Fuel * minimumMaterialRatio
+                || Math.Abs(newData.Ammunition - oldData.Ammunition) >= oldData.Ammunition * minimumMaterialRatio
                 || Math.Abs(newData.Steel - oldData.Steel) >= oldData.Steel * minimumMaterialRatio
                 || Math.Abs(newData.Bauxite - oldData.Bauxite) >= oldData.Bauxite * minimumMaterialRatio
                 || Math.Abs(newData.RepairTool - oldData.RepairTool) >= oldData.RepairTool * minimumMaterialRatio

@@ -131,7 +131,10 @@ namespace MaterialChartPlugin.Models
             var materials = KanColleClient.Current.Homeport.Materials;
             return propertyName == nameof(materials.Fuel) || propertyName == nameof(materials.Ammunition)
                 || propertyName == nameof(materials.Steel) || propertyName == nameof(materials.Bauxite)
-                || propertyName == nameof(materials.InstantRepairMaterials);
+                || propertyName == nameof(materials.InstantRepairMaterials)
+                || propertyName == nameof(materials.DevelopmentMaterials)
+                || propertyName == nameof(materials.InstantBuildMaterials)
+                || propertyName == nameof(materials.ImprovementMaterials);
         }
 
         public async Task Initialize()
