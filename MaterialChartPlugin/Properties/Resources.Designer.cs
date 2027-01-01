@@ -19,7 +19,7 @@ namespace MaterialChartPlugin.Properties {
     // または Visual Studio のようなツールを使用して自動生成されました。
     // メンバーを追加または削除するには、.ResX ファイルを編集して、/str オプションと共に
     // ResGen を実行し直すか、または VS プロジェクトをビルドし直します。
-    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "17.0.0.0")]
+    [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "18.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     internal class Resources {
@@ -57,6 +57,578 @@ namespace MaterialChartPlugin.Properties {
             }
             set {
                 resourceCulture = value;
+            }
+        }
+        
+        /// <summary>
+        ///   別ウィンドウで表示 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string Counter_OpenWindow {
+            get {
+                return ResourceManager.GetString("Counter_OpenWindow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   常に最前面に表示 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string Counter_TopMost {
+            get {
+                return ResourceManager.GetString("Counter_TopMost", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   設定ファイルの形式が不正です: {0} に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string EventMap_InvalidSettings {
+            get {
+                return ResourceManager.GetString("EventMap_InvalidSettings", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   弾薬 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Ammunition {
+            get {
+                return ResourceManager.GetString("MaterialChart_Ammunition", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   修正 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Apply {
+            get {
+                return ResourceManager.GetString("MaterialChart_Apply", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   ファイルパスが無効です: {0} に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_BadPath {
+            get {
+                return ResourceManager.GetString("MaterialChart_BadPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   ボーキサイト に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Bauxite {
+            get {
+                return ResourceManager.GetString("MaterialChart_Bauxite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   このフォルダへの書き込みは許可されていません: {0} に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_BlockedPath {
+            get {
+                return ResourceManager.GetString("MaterialChart_BlockedPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   高速建造材 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Build {
+            get {
+                return ResourceManager.GetString("MaterialChart_Build", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   キャンセル に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Cancel {
+            get {
+                return ResourceManager.GetString("MaterialChart_Cancel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   上書き確認 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ConfirmTitle {
+            get {
+                return ResourceManager.GetString("MaterialChart_ConfirmTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   資材の推移をグラフで表示します。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Description {
+            get {
+                return ResourceManager.GetString("MaterialChart_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   資材履歴が空です。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_EmptyHistory {
+            get {
+                return ResourceManager.GetString("MaterialChart_EmptyHistory", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   ファイルパスが空です。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_EmptyPath {
+            get {
+                return ResourceManager.GetString("MaterialChart_EmptyPath", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   {0} 原因: {1}: {2} に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ErrorCause {
+            get {
+                return ResourceManager.GetString("MaterialChart_ErrorCause", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   エクスポート に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Export {
+            get {
+                return ResourceManager.GetString("MaterialChart_Export", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   エクスポート完了 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ExportComplete {
+            get {
+                return ResourceManager.GetString("MaterialChart_ExportComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   エクスポート失敗 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ExportFailed {
+            get {
+                return ResourceManager.GetString("MaterialChart_ExportFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   資材データのエクスポートに失敗しました: {0} に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ExportFailedDetail {
+            get {
+                return ResourceManager.GetString("MaterialChart_ExportFailedDetail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   データファイル (*.dat)|*.dat|CSVファイル (*.csv)|*.csv に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ExportFilter {
+            get {
+                return ResourceManager.GetString("MaterialChart_ExportFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   資材データのエクスポートに失敗しました。必要なアクセス権限がない可能性があります。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ExportPermissionFailed {
+            get {
+                return ResourceManager.GetString("MaterialChart_ExportPermissionFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   資材データがエクスポートされました: {0} に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ExportSuccess {
+            get {
+                return ResourceManager.GetString("MaterialChart_ExportSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   エクスポート先の選択 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ExportTitle {
+            get {
+                return ResourceManager.GetString("MaterialChart_ExportTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   燃料 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Fuel {
+            get {
+                return ResourceManager.GetString("MaterialChart_Fuel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   インポート に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Import {
+            get {
+                return ResourceManager.GetString("MaterialChart_Import", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   インポート完了 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ImportComplete {
+            get {
+                return ResourceManager.GetString("MaterialChart_ImportComplete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   インポートすると、現在のデータは上書きされます。
+        ///よろしいですか？ に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ImportConfirm {
+            get {
+                return ResourceManager.GetString("MaterialChart_ImportConfirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   データファイル (*.dat;*.csv)|*.dat;*.csv|すべてのファイル (*.*)|*.* に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ImportFilter {
+            get {
+                return ResourceManager.GetString("MaterialChart_ImportFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   資材データを読み込めませんでした。現在の履歴は変更していません。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ImportLoadFailed {
+            get {
+                return ResourceManager.GetString("MaterialChart_ImportLoadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   インポートした資材データを保存できませんでした。自動保存を停止しました: {0} に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ImportSaveFailed {
+            get {
+                return ResourceManager.GetString("MaterialChart_ImportSaveFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   資材データのインポートに成功しました。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ImportSuccess {
+            get {
+                return ResourceManager.GetString("MaterialChart_ImportSuccess", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   インポートデータの選択 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ImportTitle {
+            get {
+                return ResourceManager.GetString("MaterialChart_ImportTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   CSVの{0}行目を読み取れません。列数、日時、数値を確認してください。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_InvalidCsvRow {
+            get {
+                return ResourceManager.GetString("MaterialChart_InvalidCsvRow", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   無効なファイルパスが指定されました: {0} に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_InvalidPathDetail {
+            get {
+                return ResourceManager.GetString("MaterialChart_InvalidPathDetail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   回復上限 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Limit {
+            get {
+                return ResourceManager.GetString("MaterialChart_Limit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   読み込み失敗 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_LoadFailed {
+            get {
+                return ResourceManager.GetString("MaterialChart_LoadFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   資材データを読み込めませんでした。元ファイルを保護するため、自動保存を停止しました。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_LoadFailedDetail {
+            get {
+                return ResourceManager.GetString("MaterialChart_LoadFailedDetail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   MaterialChart のデータ移行に失敗しました。元のデータは削除していません。
+        ///
+        ///エラーの詳細: {0} に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_MigrationFailed {
+            get {
+                return ResourceManager.GetString("MaterialChart_MigrationFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   1日 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_OneDay {
+            get {
+                return ResourceManager.GetString("MaterialChart_OneDay", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   1ヶ月 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_OneMonth {
+            get {
+                return ResourceManager.GetString("MaterialChart_OneMonth", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   1週間 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_OneWeek {
+            get {
+                return ResourceManager.GetString("MaterialChart_OneWeek", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   1年 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_OneYear {
+            get {
+                return ResourceManager.GetString("MaterialChart_OneYear", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   資材履歴の読み込みに失敗したため、元ファイルへの保存はできません。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_OriginalProtected {
+            get {
+                return ResourceManager.GetString("MaterialChart_OriginalProtected", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   グラフの表示期間 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Period {
+            get {
+                return ResourceManager.GetString("MaterialChart_Period", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   高速修復材 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Repair {
+            get {
+                return ResourceManager.GetString("MaterialChart_Repair", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   保存失敗 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_SaveFailed {
+            get {
+                return ResourceManager.GetString("MaterialChart_SaveFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   資材データの保存に失敗しました: {0}: {1} に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_SaveFailedDetail {
+            get {
+                return ResourceManager.GetString("MaterialChart_SaveFailedDetail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   戦果 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Senka {
+            get {
+                return ResourceManager.GetString("MaterialChart_Senka", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   入力すると前回の手入力分を上書きします。
+        ///空欄は変更なし、0 は手入力分の取り消し。
+        ///引き継ぎ戦果・特別戦果は翌月以降に繰り越されます。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_SenkaAdditionalHint {
+            get {
+                return ResourceManager.GetString("MaterialChart_SenkaAdditionalHint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   0～2147483647 の整数を入力してください。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_SenkaAdditionalInvalid {
+            get {
+                return ResourceManager.GetString("MaterialChart_SenkaAdditionalInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   引継戦果：今年の未記録の合計を入力する に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_SenkaCarryPrompt {
+            get {
+                return ResourceManager.GetString("MaterialChart_SenkaCarryPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   戦果修正 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_SenkaCorrection {
+            get {
+                return ResourceManager.GetString("MaterialChart_SenkaCorrection", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   戦果（推定） に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_SenkaEstimated {
+            get {
+                return ResourceManager.GetString("MaterialChart_SenkaEstimated", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   戦果データを取り込めません。母港を表示して戦果履歴が読み込まれてから再試行してください。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_SenkaImportUnavailable {
+            get {
+                return ResourceManager.GetString("MaterialChart_SenkaImportUnavailable", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   0～9999.99 の数値を小数第2位まで入力してください（小数点は .） に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_SenkaInvalid {
+            get {
+                return ResourceManager.GetString("MaterialChart_SenkaInvalid", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   戦果修正の準備ができていません。 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_SenkaNotReady {
+            get {
+                return ResourceManager.GetString("MaterialChart_SenkaNotReady", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   戦果の現在値を修正する（0 - 9999.99） に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_SenkaPrompt {
+            get {
+                return ResourceManager.GetString("MaterialChart_SenkaPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   特別戦果：今月の未記録の合計を入力する に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_SenkaSpecialPrompt {
+            get {
+                return ResourceManager.GetString("MaterialChart_SenkaSpecialPrompt", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   鋼材 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Steel {
+            get {
+                return ResourceManager.GetString("MaterialChart_Steel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   3ヶ月 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ThreeMonths {
+            get {
+                return ResourceManager.GetString("MaterialChart_ThreeMonths", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   3年 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_ThreeYears {
+            get {
+                return ResourceManager.GetString("MaterialChart_ThreeYears", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   資源一覧 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Title {
+            get {
+                return ResourceManager.GetString("MaterialChart_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   不明 に類似しているローカライズされた文字列を検索します。
+        /// </summary>
+        internal static string MaterialChart_Unknown {
+            get {
+                return ResourceManager.GetString("MaterialChart_Unknown", resourceCulture);
             }
         }
     }

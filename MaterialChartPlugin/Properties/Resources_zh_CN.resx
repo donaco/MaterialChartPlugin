@@ -33,8 +33,12 @@
   <data name="MaterialChart_Import" xml:space="preserve"><value>导入</value></data>
   <data name="MaterialChart_Export" xml:space="preserve"><value>导出</value></data>
   <data name="MaterialChart_SenkaCorrection" xml:space="preserve"><value>修正战果</value></data>
-  <data name="MaterialChart_SenkaPrompt" xml:space="preserve"><value>请输入当前战果（0～9999）。</value></data>
-  <data name="MaterialChart_SenkaInvalid" xml:space="preserve"><value>请输入 0～9999 的整数。</value></data>
+  <data name="MaterialChart_SenkaPrompt" xml:space="preserve"><value>游戏中显示的当前战果（0～9999.99，最多两位小数）</value></data>
+  <data name="MaterialChart_SenkaInvalid" xml:space="preserve"><value>请输入 0～9999.99 的数值，最多两位小数（使用 . 作为小数点）。</value></data>
+  <data name="MaterialChart_SenkaSpecialPrompt" xml:space="preserve"><value>本月未记录的特别战果总量</value></data>
+  <data name="MaterialChart_SenkaCarryPrompt" xml:space="preserve"><value>本年未记录的继承战果总量</value></data>
+  <data name="MaterialChart_SenkaAdditionalHint" xml:space="preserve"><value>附加输入从下月起生效，输入值将覆盖之前的手动输入。留空表示不变，输入 0 表示清除手动输入。</value></data>
+  <data name="MaterialChart_SenkaAdditionalInvalid" xml:space="preserve"><value>请输入 0～2147483647 的整数。</value></data>
   <data name="MaterialChart_SenkaNotReady" xml:space="preserve"><value>战果修正尚未就绪。</value></data>
   <data name="MaterialChart_Apply" xml:space="preserve"><value>修正</value></data>
   <data name="MaterialChart_Cancel" xml:space="preserve"><value>取消</value></data>

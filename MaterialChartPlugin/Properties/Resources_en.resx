@@ -33,8 +33,12 @@
   <data name="MaterialChart_Import" xml:space="preserve"><value>Import</value></data>
   <data name="MaterialChart_Export" xml:space="preserve"><value>Export</value></data>
   <data name="MaterialChart_SenkaCorrection" xml:space="preserve"><value>Correct senka</value></data>
-  <data name="MaterialChart_SenkaPrompt" xml:space="preserve"><value>Enter current senka (0–9999).</value></data>
-  <data name="MaterialChart_SenkaInvalid" xml:space="preserve"><value>Enter an integer from 0 to 9999.</value></data>
+  <data name="MaterialChart_SenkaPrompt" xml:space="preserve"><value>Current senka shown in the game (0–9999.99, up to 2 decimal places)</value></data>
+  <data name="MaterialChart_SenkaInvalid" xml:space="preserve"><value>Enter a number from 0 to 9999.99 with up to 2 decimal places (use . as the decimal separator).</value></data>
+  <data name="MaterialChart_SenkaSpecialPrompt" xml:space="preserve"><value>Total unrecorded special senka for this month</value></data>
+  <data name="MaterialChart_SenkaCarryPrompt" xml:space="preserve"><value>Total unrecorded carryover senka for this year</value></data>
+  <data name="MaterialChart_SenkaAdditionalHint" xml:space="preserve"><value>These fields affect the next month onward. Entries replace previous manual values. Leave blank to keep them, or enter 0 to clear them.</value></data>
+  <data name="MaterialChart_SenkaAdditionalInvalid" xml:space="preserve"><value>Enter an integer from 0 to 2147483647.</value></data>
   <data name="MaterialChart_SenkaNotReady" xml:space="preserve"><value>Senka correction is not ready.</value></data>
   <data name="MaterialChart_Apply" xml:space="preserve"><value>Apply</value></data>
   <data name="MaterialChart_Cancel" xml:space="preserve"><value>Cancel</value></data>

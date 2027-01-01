@@ -135,8 +135,12 @@
   <data name="MaterialChart_Import" xml:space="preserve"><value>インポート</value></data>
   <data name="MaterialChart_Export" xml:space="preserve"><value>エクスポート</value></data>
   <data name="MaterialChart_SenkaCorrection" xml:space="preserve"><value>戦果修正</value></data>
-  <data name="MaterialChart_SenkaPrompt" xml:space="preserve"><value>現在の戦果を入力してください（0～9999）。</value></data>
-  <data name="MaterialChart_SenkaInvalid" xml:space="preserve"><value>0～9999 の整数を入力してください。</value></data>
+  <data name="MaterialChart_SenkaPrompt" xml:space="preserve"><value>戦果の現在値を修正する（0 - 9999.99）</value></data>
+  <data name="MaterialChart_SenkaInvalid" xml:space="preserve"><value>0～9999.99 の数値を小数第2位まで入力してください（小数点は .）</value></data>
+  <data name="MaterialChart_SenkaSpecialPrompt" xml:space="preserve"><value>特別戦果：今月の未記録の合計を入力する</value></data>
+  <data name="MaterialChart_SenkaCarryPrompt" xml:space="preserve"><value>引継戦果：今年の未記録の合計を入力する</value></data>
+  <data name="MaterialChart_SenkaAdditionalHint" xml:space="preserve"><value>入力すると前回の手入力分を上書きします。&#xA;空欄は変更なし、0 は手入力分の取り消し。&#xA;引き継ぎ戦果・特別戦果は翌月以降に繰り越されます。</value></data>
+  <data name="MaterialChart_SenkaAdditionalInvalid" xml:space="preserve"><value>0～2147483647 の整数を入力してください。</value></data>
   <data name="MaterialChart_SenkaNotReady" xml:space="preserve"><value>戦果修正の準備ができていません。</value></data>
   <data name="MaterialChart_Apply" xml:space="preserve"><value>修正</value></data>
   <data name="MaterialChart_Cancel" xml:space="preserve"><value>キャンセル</value></data>

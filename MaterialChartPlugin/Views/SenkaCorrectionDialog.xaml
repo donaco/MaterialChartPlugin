@@ -15,10 +15,21 @@
 	</metro:MetroWindow.Resources>
 	<StackPanel Margin="18">
 		<TextBlock Text="{Binding [MaterialChart_SenkaPrompt], Source={x:Static globalization:ResourceService.Current}}" TextWrapping="Wrap"/>
-		<TextBox x:Name="SenkaInput" MaxLength="4" Margin="0,12,0,0" Padding="5"
+		<TextBox x:Name="SenkaInput" MaxLength="7" Margin="0,4,0,0" Padding="5"
 				 Background="{DynamicResource BackgroundBrushKey}"
 				 Foreground="{DynamicResource ActiveForegroundBrushKey}"
 				 BorderBrush="{DynamicResource BorderBrushKey}"/>
+		<TextBlock Text="{Binding [MaterialChart_SenkaSpecialPrompt], Source={x:Static globalization:ResourceService.Current}}" Margin="0,12,0,0" TextWrapping="Wrap"/>
+		<TextBox x:Name="SpecialInput" MaxLength="10" Margin="0,4,0,0" Padding="5"
+				 Background="{DynamicResource BackgroundBrushKey}"
+				 Foreground="{DynamicResource ActiveForegroundBrushKey}"
+				 BorderBrush="{DynamicResource BorderBrushKey}"/>
+		<TextBlock Text="{Binding [MaterialChart_SenkaCarryPrompt], Source={x:Static globalization:ResourceService.Current}}" Margin="0,12,0,0" TextWrapping="Wrap"/>
+		<TextBox x:Name="CarryInput" MaxLength="10" Margin="0,4,0,0" Padding="5"
+				 Background="{DynamicResource BackgroundBrushKey}"
+				 Foreground="{DynamicResource ActiveForegroundBrushKey}"
+				 BorderBrush="{DynamicResource BorderBrushKey}"/>
+		<TextBlock Text="{Binding [MaterialChart_SenkaAdditionalHint], Source={x:Static globalization:ResourceService.Current}}" Margin="0,8,0,0" TextWrapping="Wrap"/>
 		<TextBlock x:Name="ErrorText" Margin="0,6,0,0" TextWrapping="Wrap"
 				   Foreground="{DynamicResource ActiveForegroundBrushKey}"/>
 		<WrapPanel HorizontalAlignment="Right" Margin="0,12,0,0">

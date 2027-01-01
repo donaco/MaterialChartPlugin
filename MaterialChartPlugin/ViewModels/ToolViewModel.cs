@@ -115,7 +115,22 @@ namespace MaterialChartPlugin.ViewModels
 
 		public long? SenkaValue => senkaProvider.CurrentSenka;
 
-		public bool SetCurrentSenka(int value) => senkaProvider.SetCurrentSenka(value);
+		public bool SupportsAdditionalSenkaCorrections => senkaProvider is ISenkaAdditionalCorrectionProvider || senkaProvider is ISenkaFractionalCorrectionProvider;
+
+		public bool SupportsFractionalSenkaCorrections => senkaProvider is ISenkaFractionalCorrectionProvider;
+
+		public bool SetCurrentSenka(decimal value, int? special, int? carry)
+		{
+			if (senkaProvider is ISenkaFractionalCorrectionProvider fractionalProvider)
+				return fractionalProvider.SetCurrentSenka(value, special, carry);
+			if (value > 9999 || value != decimal.Truncate(value))
+				throw new InvalidOperationException(ResourceService.Current["MaterialChart_SenkaNotReady"]);
+			if (senkaProvider is ISenkaAdditionalCorrectionProvider provider)
+				return provider.SetCurrentSenka((int)value, special, carry);
+			if (special.HasValue || carry.HasValue)
+				throw new InvalidOperationException(ResourceService.Current["MaterialChart_SenkaNotReady"]);
+			return senkaProvider.SetCurrentSenka((int)value);
+		}
 
 		public ObservableCollection<ChartPoint> SenkaSeries
 		{

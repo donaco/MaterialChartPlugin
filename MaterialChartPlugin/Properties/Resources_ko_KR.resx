@@ -33,8 +33,12 @@
   <data name="MaterialChart_Import" xml:space="preserve"><value>가져오기</value></data>
   <data name="MaterialChart_Export" xml:space="preserve"><value>내보내기</value></data>
   <data name="MaterialChart_SenkaCorrection" xml:space="preserve"><value>전과 수정</value></data>
-  <data name="MaterialChart_SenkaPrompt" xml:space="preserve"><value>현재 전과를 입력하세요 (0～9999).</value></data>
-  <data name="MaterialChart_SenkaInvalid" xml:space="preserve"><value>0～9999 사이의 정수를 입력하세요.</value></data>
+  <data name="MaterialChart_SenkaPrompt" xml:space="preserve"><value>게임에 표시된 현재 전과 (0～9999.99, 소수점 둘째 자리까지)</value></data>
+  <data name="MaterialChart_SenkaInvalid" xml:space="preserve"><value>0～9999.99 사이의 수를 소수점 둘째 자리까지 입력하세요 (소수점은 . 사용).</value></data>
+  <data name="MaterialChart_SenkaSpecialPrompt" xml:space="preserve"><value>이번 달에 기록되지 않은 특별 전과의 합계</value></data>
+  <data name="MaterialChart_SenkaCarryPrompt" xml:space="preserve"><value>올해 기록되지 않은 이월 전과의 합계</value></data>
+  <data name="MaterialChart_SenkaAdditionalHint" xml:space="preserve"><value>추가 입력은 다음 달부터 반영되며 이전 수동 입력을 덮어씁니다. 비워 두면 유지되고 0을 입력하면 수동 입력이 취소됩니다.</value></data>
+  <data name="MaterialChart_SenkaAdditionalInvalid" xml:space="preserve"><value>0～2147483647 사이의 정수를 입력하세요.</value></data>
   <data name="MaterialChart_SenkaNotReady" xml:space="preserve"><value>전과 수정을 준비하지 못했습니다.</value></data>
   <data name="MaterialChart_Apply" xml:space="preserve"><value>적용</value></data>
   <data name="MaterialChart_Cancel" xml:space="preserve"><value>취소</value></data>
