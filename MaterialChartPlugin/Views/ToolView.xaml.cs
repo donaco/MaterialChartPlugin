@@ -8,7 +8,7 @@ using System.Windows.Media;
 using System.Windows.Controls.DataVisualization.Charting;
 using System.Windows.Controls.DataVisualization.Charting.Primitives;
 using Grabacr07.KanColleViewer.Composition;
-using Grabacr07.KanColleViewer.Controls.Globalization;
+using MaterialChartPlugin.Globalization;
 using MaterialChartPlugin.Models;
 using MaterialChartPlugin.ViewModels;
 

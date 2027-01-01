@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Grabacr07.KanColleViewer.Composition;
-using Grabacr07.KanColleViewer.Controls.Globalization;
+using MaterialChartPlugin.Globalization;
 using MaterialChartPlugin.Models;
 using MaterialChartPlugin.Models.Settings;
 using MaterialChartPlugin.Models.Utilities;

@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Linq;
 using System.Windows;
 using Grabacr07.KanColleViewer.Controls.Metro;
-using Grabacr07.KanColleViewer.Controls.Globalization;
+using MaterialChartPlugin.Globalization;
 using System.ComponentModel;
 using MaterialChartPlugin.ViewModels;
 

@@ -12,7 +12,7 @@ using System.Xml;
 using Microsoft.VisualBasic.FileIO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Grabacr07.KanColleViewer.Composition;
-using Grabacr07.KanColleViewer.Controls.Globalization;
+using MaterialChartPlugin.Globalization;
 using Grabacr07.KanColleWrapper;
 
 namespace MaterialChartPlugin.Models

@@ -1,5 +1,5 @@
 using Grabacr07.KanColleViewer.Composition;
-using Grabacr07.KanColleViewer.Controls.Globalization;
+using MaterialChartPlugin.Globalization;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Composition;
@@ -21,7 +21,8 @@ namespace MaterialChartPlugin
     [ExportMetadata("Author", "@terry_u16")]
     [Export(typeof(ITool))]
     [Export(typeof(IRequestNotify))]
-    public class MaterialChartPlugin : IPlugin, ITool, IRequestNotify
+    [Export(typeof(ILocalizedPluginInfo))]
+    public class MaterialChartPlugin : IPlugin, ITool, IRequestNotify, ILocalizedPluginInfo
     {
         private ToolViewModel viewModel;
 
@@ -31,6 +32,10 @@ namespace MaterialChartPlugin
         public event EventHandler<NotifyEventArgs> NotifyRequested;
 
         public string Name => "Material";
+
+        string ILocalizedPluginInfo.Title => "MaterialChart";
+
+        string ILocalizedPluginInfo.Description => ResourceService.Current["MaterialChart_Description"];
 
         public void InvokeNotifyRequested(NotifyEventArgs e) => this.NotifyRequested?.Invoke(this, e);
 

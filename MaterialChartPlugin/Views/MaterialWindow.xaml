@@ -7,7 +7,7 @@
 				   xmlns:kcvc="http://schemes.grabacr.net/winfx/2015/kancolleviewer/controls"
 				   xmlns:views="clr-namespace:MaterialChartPlugin.Views"
 				   xmlns:vm="clr-namespace:MaterialChartPlugin.ViewModels"
-				   xmlns:globalization="clr-namespace:Grabacr07.KanColleViewer.Controls.Globalization;assembly=KanColleViewer.Controls"
+				   xmlns:globalization="clr-namespace:MaterialChartPlugin.Globalization"
 				   mc:Ignorable="d"
 				   d:DataContext="{d:DesignInstance vm:ToolViewModel}"
 				   Title="MaterialChart"
