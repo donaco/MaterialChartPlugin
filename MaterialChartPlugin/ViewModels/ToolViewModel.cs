@@ -481,7 +481,6 @@ namespace MaterialChartPlugin.ViewModels
                 disposables.Add(materialManager);
                 senkaProvider.SenkaChanged += OnSenkaChanged;
                 disposables.Add(Disposable.Create(() => senkaProvider.SenkaChanged -= OnSenkaChanged));
-                disposables.Add(Observable.Interval(TimeSpan.FromMinutes(1)).Subscribe(_ => OnSenkaChanged(this, EventArgs.Empty)));
                 InvokeOnUiThread(() =>
                 {
                     if (materialManager.IsAvailable) RefleshData();
@@ -580,7 +579,7 @@ namespace MaterialChartPlugin.ViewModels
             var now = DateTimeOffset.Now;
 			var period = ChartSettings.DisplayedPeriod.Value.ToTimeSpan();
 			var points = senkaProvider.GetSenkaSeries(now, period);
-			SenkaSeries = new ObservableCollection<ChartPoint>(points.Select(point => new ChartPoint(point.Time, point.Value)));
+			UpdateSenkaSeries(points, period);
 			var currentSenka = SenkaValue;
 			Senka = currentSenka.HasValue
 				? SenkaDisplay.Round(points.Count > 0 ? points[points.Count - 1].Value : currentSenka.Value).ToString("N2")
@@ -590,10 +589,41 @@ namespace MaterialChartPlugin.ViewModels
             SetRepairToolYAxis(mostRepairTool);
         }
 
-        /// <summary>
-        /// グラフのデータをリフレッシュします。
-        /// </summary>
-        public void RefleshData()
+		private TimeSpan _senkaPeriod;
+
+		private void UpdateSenkaSeries(IReadOnlyList<SenkaDataPoint> points, TimeSpan period)
+		{
+			var same = 0;
+			if (period == _senkaPeriod && points.Count > 0)
+			{
+				// 表示期間から外れた古い点を消す
+				while (SenkaSeries.Count > 0 && SenkaSeries[0].X < points[0].Time)
+					SenkaSeries.RemoveAt(0);
+
+				while (same < SenkaSeries.Count && same < points.Count
+					&& SenkaSeries[same].X == points[same].Time && SenkaSeries[same].Y == points[same].Value)
+					same++;
+			}
+
+			// 期間の切り替えや大きな変化の時は、まるごと作り直す
+			if (same == 0 || SenkaSeries.Count - same + points.Count - same > 20)
+			{
+				_senkaPeriod = period;
+				SenkaSeries = new ObservableCollection<ChartPoint>(points.Select(p => new ChartPoint(p.Time, p.Value)));
+				return;
+			}
+
+			// 変わった点だけを入れ替える
+			while (SenkaSeries.Count > same)
+				SenkaSeries.RemoveAt(SenkaSeries.Count - 1);
+			foreach (var p in points.Skip(same))
+				SenkaSeries.Add(new ChartPoint(p.Time, p.Value));
+		}
+
+		/// <summary>
+		/// グラフのデータをリフレッシュします。
+		/// </summary>
+		public void RefleshData()
         {
             var period = ChartSettings.DisplayedPeriod.Value;
             var neededData = materialManager.Log.GetHistorySnapshot()
@@ -641,22 +671,13 @@ namespace MaterialChartPlugin.ViewModels
         /// <param name="neededData"></param>
         private void RefleshChartData(TimeMaterialsPair[] neededData)
         {
-            FuelSeries.Clear();
-            AmmunitionSeries.Clear();
-            SteelSeries.Clear();
-            BauxiteSeries.Clear();
-            RepairToolSeries.Clear();
-            InstantBuildToolSeries.Clear();
-
-            foreach (var data in neededData)
-            {
-                FuelSeries.Add(new ChartPoint(data.DateTime, data.Fuel));
-                AmmunitionSeries.Add(new ChartPoint(data.DateTime, data.Ammunition));
-                SteelSeries.Add(new ChartPoint(data.DateTime, data.Steel));
-                BauxiteSeries.Add(new ChartPoint(data.DateTime, data.Bauxite));
-                RepairToolSeries.Add(new ChartPoint(data.DateTime, data.RepairTool));
-                InstantBuildToolSeries.Add(new ChartPoint(data.DateTime, data.InstantBuildTool));
-            }
+            // 点ごとの追加通知によるアニメーション待ち行列の増加を避けます。
+            FuelSeries = new ObservableCollection<ChartPoint>(neededData.Select(data => new ChartPoint(data.DateTime, data.Fuel)));
+            AmmunitionSeries = new ObservableCollection<ChartPoint>(neededData.Select(data => new ChartPoint(data.DateTime, data.Ammunition)));
+            SteelSeries = new ObservableCollection<ChartPoint>(neededData.Select(data => new ChartPoint(data.DateTime, data.Steel)));
+            BauxiteSeries = new ObservableCollection<ChartPoint>(neededData.Select(data => new ChartPoint(data.DateTime, data.Bauxite)));
+            RepairToolSeries = new ObservableCollection<ChartPoint>(neededData.Select(data => new ChartPoint(data.DateTime, data.RepairTool)));
+            InstantBuildToolSeries = new ObservableCollection<ChartPoint>(neededData.Select(data => new ChartPoint(data.DateTime, data.InstantBuildTool)));
 
             var currentDateTime = neededData[neededData.Length - 1].DateTime;
 

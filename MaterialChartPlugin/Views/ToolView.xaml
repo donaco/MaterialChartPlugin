@@ -48,11 +48,24 @@
             </Style>
             <Style TargetType="{x:Type ToolTip}" BasedOn="{StaticResource MaterialChartToolTipStyle}"/>
             <!-- データポイントを表示しないようにするスタイル（↓ の Simple[Line/Area]SeriesStyleで使用） -->
+            <!-- null では削除時の状態遷移が完了しないため、空のテンプレートを適用します。 -->
             <Style x:Key="EmptyLineDataPointsStyle" TargetType="{x:Type chartingToolkit:LineDataPoint}">
-                <Setter Property="Template" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type chartingToolkit:LineDataPoint}">
+                            <Grid/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
             </Style>
             <Style x:Key="EmptyAreaDataPointsStyle" TargetType="{x:Type chartingToolkit:AreaDataPoint}">
-                <Setter Property="Template" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type chartingToolkit:AreaDataPoint}">
+                            <Grid/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
             </Style>
             <!-- データポイントのない線だけの LineSeries（線色は BorderBrush プロパティで指定できる） -->
             <Style x:Key="SimpleLineSeriesStyle" TargetType="{x:Type chartingToolkit:LineSeries}">
