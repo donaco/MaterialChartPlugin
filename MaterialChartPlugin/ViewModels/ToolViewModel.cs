@@ -9,6 +9,7 @@ using System.Reactive.Disposables;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Input;
+using System.Windows.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Grabacr07.KanColleViewer.Composition;
 using MaterialChartPlugin.Globalization;
@@ -115,19 +116,13 @@ namespace MaterialChartPlugin.ViewModels
 
 		public long? SenkaValue => senkaProvider.CurrentSenka;
 
-		public bool SupportsAdditionalSenkaCorrections => senkaProvider is ISenkaAdditionalCorrectionProvider || senkaProvider is ISenkaFractionalCorrectionProvider;
-
 		public bool SupportsFractionalSenkaCorrections => senkaProvider is ISenkaFractionalCorrectionProvider;
 
 		public bool SetCurrentSenka(decimal value, int? special, int? carry)
 		{
 			if (senkaProvider is ISenkaFractionalCorrectionProvider fractionalProvider)
 				return fractionalProvider.SetCurrentSenka(value, special, carry);
-			if (value > 9999 || value != decimal.Truncate(value))
-				throw new InvalidOperationException(ResourceService.Current["MaterialChart_SenkaNotReady"]);
-			if (senkaProvider is ISenkaAdditionalCorrectionProvider provider)
-				return provider.SetCurrentSenka((int)value, special, carry);
-			if (special.HasValue || carry.HasValue)
+			if (value > 9999 || value != decimal.Truncate(value) || special.HasValue || carry.HasValue)
 				throw new InvalidOperationException(ResourceService.Current["MaterialChart_SenkaNotReady"]);
 			return senkaProvider.SetCurrentSenka((int)value);
 		}
@@ -348,6 +343,11 @@ namespace MaterialChartPlugin.ViewModels
         int mostRepairTool = 0;
 
         private readonly CompositeDisposable disposables = new CompositeDisposable();
+        private static readonly TimeZoneInfo JapanTime = TimeZoneInfo.FindSystemTimeZoneById("Tokyo Standard Time");
+        private static readonly TimeSpan MaxSenkaTimerInterval = TimeSpan.FromDays(20);
+        private DispatcherTimer _senkaCutoffTimer;
+        private DateTimeOffset _nextSenkaCutoff;
+        private bool _isDisposed;
 
         private IDisposable _displayedPeriodSubscription;
 
@@ -483,8 +483,10 @@ namespace MaterialChartPlugin.ViewModels
                 disposables.Add(Disposable.Create(() => senkaProvider.SenkaChanged -= OnSenkaChanged));
                 InvokeOnUiThread(() =>
                 {
+                    if (_isDisposed) return;
                     if (materialManager.IsAvailable) RefleshData();
                     RefreshSenka();
+                    StartSenkaCutoffTimer();
                 });
 
                 // データ更新設定
@@ -564,6 +566,7 @@ namespace MaterialChartPlugin.ViewModels
                 SetMaterialYAxis(Math.Max(this.mostMaterial, newData.MostMaterial));
                 SetRepairToolYAxis(Math.Max(this.mostRepairTool, Math.Max(newData.RepairTool, newData.InstantBuildTool)));
                 AddChartData(newData);
+                RefreshSenka();
             });
         }
 
@@ -572,6 +575,63 @@ namespace MaterialChartPlugin.ViewModels
             var dispatcher = Application.Current?.Dispatcher;
             if (dispatcher == null || dispatcher.CheckAccess()) RefreshSenka();
             else dispatcher.BeginInvoke(new Action(RefreshSenka));
+        }
+
+        private void StartSenkaCutoffTimer()
+        {
+            _senkaCutoffTimer = new DispatcherTimer(DispatcherPriority.Background);
+            _senkaCutoffTimer.Tick += OnSenkaCutoffTimerTick;
+            SystemEvents.PowerModeChanged += OnPowerModeChanged;
+            SystemEvents.TimeChanged += OnSystemTimeChanged;
+            ScheduleSenkaCutoff(DateTimeOffset.UtcNow);
+        }
+
+        private void ScheduleSenkaCutoff(DateTimeOffset now)
+        {
+            var japanNow = TimeZoneInfo.ConvertTime(now, JapanTime);
+            var month = new DateTime(japanNow.Year, japanNow.Month, 1);
+            var cutoff = month.AddMonths(1).AddDays(-1).AddHours(22);
+            var nextCutoff = new DateTimeOffset(cutoff, JapanTime.GetUtcOffset(cutoff));
+            if (nextCutoff <= now)
+            {
+                cutoff = month.AddMonths(2).AddDays(-1).AddHours(22);
+                nextCutoff = new DateTimeOffset(cutoff, JapanTime.GetUtcOffset(cutoff));
+            }
+
+            _nextSenkaCutoff = nextCutoff;
+            var remaining = nextCutoff - now;
+            // DispatcherTimer の最大待機時間は約24日なので、長い場合は分割します。
+            _senkaCutoffTimer.Interval = remaining > MaxSenkaTimerInterval ? MaxSenkaTimerInterval
+                : remaining < TimeSpan.FromMilliseconds(1) ? TimeSpan.FromMilliseconds(1) : remaining;
+            _senkaCutoffTimer.Start();
+        }
+
+        private void OnSenkaCutoffTimerTick(object sender, EventArgs e)
+        {
+            _senkaCutoffTimer.Stop();
+            var now = DateTimeOffset.UtcNow;
+            if (now >= _nextSenkaCutoff) RefreshSenka();
+            ScheduleSenkaCutoff(now);
+        }
+
+        private void OnPowerModeChanged(object sender, PowerModeChangedEventArgs e)
+        {
+            if (e.Mode == PowerModes.Resume) QueueSenkaClockRefresh();
+        }
+
+        private void OnSystemTimeChanged(object sender, EventArgs e) => QueueSenkaClockRefresh();
+
+        private void QueueSenkaClockRefresh()
+        {
+            var dispatcher = Application.Current?.Dispatcher;
+            if (dispatcher == null || dispatcher.HasShutdownStarted) return;
+            dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (_isDisposed) return;
+                _senkaCutoffTimer.Stop();
+                RefreshSenka();
+                ScheduleSenkaCutoff(DateTimeOffset.UtcNow);
+            }));
         }
 
         private void RefreshSenka()
@@ -786,6 +846,17 @@ namespace MaterialChartPlugin.ViewModels
 
         public void Dispose()
         {
+            InvokeOnUiThread(() =>
+            {
+                _isDisposed = true;
+                SystemEvents.PowerModeChanged -= OnPowerModeChanged;
+                SystemEvents.TimeChanged -= OnSystemTimeChanged;
+                if (_senkaCutoffTimer != null)
+                {
+                    _senkaCutoffTimer.Stop();
+                    _senkaCutoffTimer.Tick -= OnSenkaCutoffTimerTick;
+                }
+            });
             _displayedPeriodSubscription?.Dispose();
             _logChangedSubscription?.Dispose();
             _managerChangedSubscription?.Dispose();

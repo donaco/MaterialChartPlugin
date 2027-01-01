@@ -69,7 +69,7 @@ namespace MaterialChartPlugin.Views
 				ShowInputError("MaterialChart_SenkaAdditionalInvalid", CarryInput);
 				return;
 			}
-			if ((special.HasValue || carry.HasValue) && !viewModel.SupportsAdditionalSenkaCorrections)
+			if ((special.HasValue || carry.HasValue) && !viewModel.SupportsFractionalSenkaCorrections)
 			{
 				ShowInputError("MaterialChart_SenkaNotReady", SpecialInput);
 				return;
