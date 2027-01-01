@@ -570,7 +570,7 @@ namespace MaterialChartPlugin.Properties {
         }
         
         /// <summary>
-        ///   戦果の現在値を修正する（0 - 9999.99） に類似しているローカライズされた文字列を検索します。
+        ///   通常戦果：現在値を修正する(0 - 9999.99) に類似しているローカライズされた文字列を検索します。
         /// </summary>
         internal static string MaterialChart_SenkaPrompt {
             get {

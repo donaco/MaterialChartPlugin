@@ -135,7 +135,7 @@
   <data name="MaterialChart_Import" xml:space="preserve"><value>インポート</value></data>
   <data name="MaterialChart_Export" xml:space="preserve"><value>エクスポート</value></data>
   <data name="MaterialChart_SenkaCorrection" xml:space="preserve"><value>戦果修正</value></data>
-  <data name="MaterialChart_SenkaPrompt" xml:space="preserve"><value>戦果の現在値を修正する（0 - 9999.99）</value></data>
+  <data name="MaterialChart_SenkaPrompt" xml:space="preserve"><value>通常戦果：現在値を修正する(0 - 9999.99)</value></data>
   <data name="MaterialChart_SenkaInvalid" xml:space="preserve"><value>0～9999.99 の数値を小数第2位まで入力してください（小数点は .）</value></data>
   <data name="MaterialChart_SenkaSpecialPrompt" xml:space="preserve"><value>特別戦果：今月の未記録の合計を入力する</value></data>
   <data name="MaterialChart_SenkaCarryPrompt" xml:space="preserve"><value>引継戦果：今年の未記録の合計を入力する</value></data>
